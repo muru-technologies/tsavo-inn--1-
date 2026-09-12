@@ -96,7 +96,7 @@ export const HomePage: React.FC = () => {
                 Real Rooms & Suites
               </h2>
               <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/70 font-light max-w-xl">
-                Every room at Tsavo Inn is equipped with air conditioning, en-suite hot shower, private veranda access, high-speed Wi-Fi, and complimentary breakfast.
+                Every room at Tsavo Inn is equipped with a cooling ceiling fan, en-suite hot shower, private veranda access, high-speed Wi-Fi, and complimentary breakfast.
               </p>
             </div>
 

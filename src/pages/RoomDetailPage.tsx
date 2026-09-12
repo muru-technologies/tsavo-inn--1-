@@ -94,7 +94,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
                   <BedDouble className="w-3.5 h-3.5 text-[#B68A52]" />
                   <span>Bedding</span>
                 </span>
-                <span className="text-[#E8DDC7] font-medium block truncate">
+                <span className="text-[#E8DDC7] font-medium block leading-tight">
                   {room.bedType}
                 </span>
               </div>
@@ -143,6 +143,8 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
               </div>
               <p>• Check-in begins from 12:00 PM; Check-out by 10:00 AM.</p>
               <p>• Complimentary fresh breakfast served daily in the main restaurant.</p>
+              <p>• Cooling: Rooms are equipped with quiet ceiling fans for comfortable air circulation.</p>
+              <p>• Entertainment: Smart TVs are provided in guest rooms (Note: DStv satellite channels are currently unavailable).</p>
               <p>• 24-Hour Front Desk assistance, secure gated parking, and on-site security guards.</p>
               <p>• SGR Train transfers to/from Mtito Andei railway station coordinated upon request.</p>
             </div>

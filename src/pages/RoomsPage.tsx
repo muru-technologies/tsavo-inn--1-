@@ -32,7 +32,7 @@ export const RoomsPage: React.FC = () => {
             Rooms & Suites
           </h1>
           <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/70 max-w-2xl mx-auto font-light leading-relaxed">
-            Every room at Tsavo Inn has been conceived as a peaceful retreat from the road and safari trail. Enjoy crisp cotton bedding, air conditioning, en-suite bathrooms, private verandas, and high-speed Wi-Fi.
+            Every room at Tsavo Inn has been conceived as a peaceful retreat from the road and safari trail. Enjoy crisp cotton bedding, cooling ceiling fan, en-suite bathrooms, private verandas, and high-speed Wi-Fi.
           </p>
 
           {/* Complimentary Inclusions */}
