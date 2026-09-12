@@ -1,0 +1,6 @@
+{
+  "name": "Tsavo Inn",
+  "description": "Tsavo Inn, luxury accommodation, hospitality, dining, relaxation and access to the Tsavo experience in Mtito Andei, Kenya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
