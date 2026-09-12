@@ -3,9 +3,11 @@ import { Phone, Mail, MapPin, Calendar, Clock, Compass } from 'lucide-react';
 import { Link } from '../lib/router';
 import { HOTEL_INFO } from '../data/hotel';
 import { NextImage } from './NextImage';
+import { useCurrency } from '../context/CurrencyContext';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const { getRoomPrice } = useCurrency();
 
   return (
     <footer id="main-footer" className="bg-[#0b110d] text-[#E8DDC7] border-t border-[#E8DDC7]/15">
@@ -130,7 +132,9 @@ export const Footer: React.FC = () => {
                   className="hover:text-[#B68A52] transition-colors block"
                 >
                   <span className="font-medium text-[#E8DDC7]">Deluxe Family Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">From $90 / night</span>
+                  <span className="block text-[11px] text-[#E8DDC7]/50">
+                    From {getRoomPrice('triple').formatted} / night
+                  </span>
                 </Link>
               </li>
               <li>
@@ -139,7 +143,9 @@ export const Footer: React.FC = () => {
                   className="hover:text-[#B68A52] transition-colors block"
                 >
                   <span className="font-medium text-[#E8DDC7]">Exclusive Deluxe Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">From $120 / night</span>
+                  <span className="block text-[11px] text-[#E8DDC7]/50">
+                    From {getRoomPrice('double').formatted} / night
+                  </span>
                 </Link>
               </li>
               <li>
@@ -148,7 +154,9 @@ export const Footer: React.FC = () => {
                   className="hover:text-[#B68A52] transition-colors block"
                 >
                   <span className="font-medium text-[#E8DDC7]">Double Suite Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">From $130 / night</span>
+                  <span className="block text-[11px] text-[#E8DDC7]/50">
+                    From {getRoomPrice('double').formatted} / night
+                  </span>
                 </Link>
               </li>
               <li>
@@ -157,7 +165,9 @@ export const Footer: React.FC = () => {
                   className="hover:text-[#B68A52] transition-colors block"
                 >
                   <span className="font-medium text-[#E8DDC7]">Signature Suite Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">From $150 / night</span>
+                  <span className="block text-[11px] text-[#E8DDC7]/50">
+                    From {getRoomPrice('single').formatted} / night
+                  </span>
                 </Link>
               </li>
             </ul>
@@ -206,17 +216,23 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Note */}
-        <div className="border-t border-[#E8DDC7]/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#E8DDC7]/50">
+        {/* Bottom Bar: Copyright & Developer Credit */}
+        <div className="border-t border-[#E8DDC7]/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#E8DDC7]/60">
           <p>
-            © {currentYear} Tsavo Inn. All rights reserved. Mtito Andei, Tsavo - Kenya.
+            © {currentYear} Tsavo Inn. All rights reserved. Mtito Andei, Tsavo · Kenya.
           </p>
-          <div className="flex items-center gap-6">
-            <span>Direct Reservations</span>
-            <span>·</span>
-            <span>Safari & SGR Transfers</span>
-            <span>·</span>
-            <span>Corporate Conferences</span>
+          <div className="flex items-center gap-2">
+            <span>Developed by</span>
+            <a
+              id="footer-muru-tech-link"
+              href="https://murutechinc.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#B68A52] hover:text-[#E8DDC7] transition-colors font-medium underline underline-offset-4 decoration-[#B68A52]/40 hover:decoration-[#E8DDC7]"
+              title="Visit Muru Technology Limited"
+            >
+              Muru Technology Limited
+            </a>
           </div>
         </div>
       </div>

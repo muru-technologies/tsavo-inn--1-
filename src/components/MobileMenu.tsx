@@ -4,6 +4,7 @@ import { X, Phone, Mail, MapPin, ArrowRight, Calendar } from 'lucide-react';
 import { Link, usePathname } from '../lib/router';
 import { HOTEL_INFO } from '../data/hotel';
 import { NextImage } from './NextImage';
+import { CurrencyToggle } from './CurrencyToggle';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -63,8 +64,16 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
             </button>
           </div>
 
+          {/* Residency Selector in Mobile Menu */}
+          <div className="py-4 border-b border-[#E8DDC7]/10 flex items-center justify-between">
+            <span className="text-[11px] font-sans uppercase tracking-wider text-[#E8DDC7]/60">
+              Pricing Residency:
+            </span>
+            <CurrencyToggle />
+          </div>
+
           {/* Navigation Links */}
-          <div className="py-8 space-y-4 my-auto">
+          <div className="py-6 space-y-3 my-auto">
             {navLinks.map((item, idx) => {
               const active = pathname === item.href;
               return (

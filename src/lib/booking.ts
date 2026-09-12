@@ -1,5 +1,6 @@
 import { Room, getRoomById } from '../data/rooms';
 import { calculateNights } from './availability';
+import { ResidencyType, BoardPlan, OFFICIAL_RATE_CARD, BOARD_PLAN_LABELS } from '../data/rates';
 
 export interface GuestDetails {
   fullName: string;
@@ -18,10 +19,16 @@ export interface Booking {
   checkOut: string;
   nights: number;
   guests: number;
+  residency: ResidencyType;
+  boardPlan: BoardPlan;
+  boardPlanName: string;
   pricePerNight: number;
+  currency: 'KSh' | 'USD';
+  formattedPricePerNight: string;
   total: number;
-  currency: string;
+  formattedTotal: string;
   totalKsh: number;
+  totalUsd: number;
   guest: GuestDetails;
   createdAt: string;
   status: 'confirmed' | 'cancelled';
@@ -80,11 +87,33 @@ export function buildBookingObject(
   room: Room,
   checkIn: string,
   checkOut: string,
-  guest: GuestDetails
+  guest: GuestDetails,
+  residency: ResidencyType = 'resident',
+  boardPlan: BoardPlan = 'bb'
 ): Booking {
   const nights = calculateNights(checkIn, checkOut) || 1;
-  const total = room.price * nights;
-  const totalKsh = room.priceKsh * nights;
+  const rateCat = OFFICIAL_RATE_CARD[room.rateCategory] || OFFICIAL_RATE_CARD.double;
+
+  const residentRate = rateCat.resident.rackRate[boardPlan];
+  const nonResidentRate = rateCat.nonResident[boardPlan];
+
+  const isResident = residency === 'resident';
+  const pricePerNight = isResident ? residentRate : nonResidentRate;
+  const currency: 'KSh' | 'USD' = isResident ? 'KSh' : 'USD';
+  const total = pricePerNight * nights;
+
+  const totalKsh = residentRate * nights;
+  const totalUsd = nonResidentRate * nights;
+
+  const formattedPricePerNight = isResident
+    ? `KSh ${residentRate.toLocaleString()}`
+    : `$${nonResidentRate} USD`;
+
+  const formattedTotal = isResident
+    ? `KSh ${total.toLocaleString()}`
+    : `$${total} USD`;
+
+  const boardPlanName = BOARD_PLAN_LABELS[boardPlan]?.name || 'Bed & Breakfast';
 
   return {
     reference: generateBookingReference(),
@@ -95,10 +124,16 @@ export function buildBookingObject(
     checkOut,
     nights,
     guests: guest.guests,
-    pricePerNight: room.price,
+    residency,
+    boardPlan,
+    boardPlanName,
+    pricePerNight,
+    currency,
+    formattedPricePerNight,
     total,
-    currency: 'USD',
+    formattedTotal,
     totalKsh,
+    totalUsd,
     guest,
     createdAt: new Date().toISOString(),
     status: 'confirmed',

@@ -1,11 +1,16 @@
 import React, { useState } from 'react';
 import { RoomCard } from '../components/RoomCard';
 import { BookingBar } from '../components/BookingBar';
+import { CurrencyToggle } from '../components/CurrencyToggle';
+import { OfficialRateCardView } from '../components/OfficialRateCardView';
 import { ROOMS } from '../data/rooms';
-import { ShieldCheck, Coffee, Wifi, Sparkles } from 'lucide-react';
+import { useCurrency } from '../context/CurrencyContext';
+import { ShieldCheck, Coffee, Wifi, Sparkles, FileSpreadsheet } from 'lucide-react';
 
 export const RoomsPage: React.FC = () => {
   const [filter, setFilter] = useState<'all' | 'family' | 'couple' | 'suite'>('all');
+  const [showRateTable, setShowRateTable] = useState(false);
+  const { isResident } = useCurrency();
 
   const filteredRooms = ROOMS.filter((room) => {
     if (filter === 'all') return true;
@@ -47,6 +52,47 @@ export const RoomsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Residency Rate Banner & Rate Table Toggle */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-6">
+        <div className="bg-[#18251e] border border-[#E8DDC7]/20 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#B68A52] font-semibold block">
+              CURRENCY & RESIDENCY PRICING
+            </span>
+            <p className="text-xs text-[#E8DDC7]/80">
+              {isResident ? (
+                <span>
+                  Currently displaying <strong>Kenyan Resident rates in Kenya Shillings (KSh)</strong>.
+                </span>
+              ) : (
+                <span>
+                  Currently displaying <strong>Non-Resident rates in US Dollars (USD $)</strong>.
+                </span>
+              )}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <CurrencyToggle />
+            <button
+              type="button"
+              onClick={() => setShowRateTable(!showRateTable)}
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#101914] border border-[#B68A52]/40 hover:border-[#B68A52] text-xs font-sans text-[#E8DDC7] uppercase tracking-wider transition-colors"
+            >
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#B68A52]" />
+              <span>{showRateTable ? 'Hide Tariff Table' : 'View Full Rate Sheet'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Expandable Official Rate Card View */}
+        {showRateTable && (
+          <div className="mt-6 animate-fadeIn">
+            <OfficialRateCardView />
+          </div>
+        )}
+      </div>
 
       {/* Date & Guest Booking Bar */}
       <div className="mt-8">

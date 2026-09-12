@@ -1,8 +1,10 @@
 import React from 'react';
 import { Room } from '../data/rooms';
 import { formatDisplayDate } from '../lib/availability';
-import { Calendar, Users, Moon, ShieldCheck } from 'lucide-react';
+import { Calendar, Users, Moon, ShieldCheck, Utensils, Globe } from 'lucide-react';
 import { NextImage } from './NextImage';
+import { useCurrency } from '../context/CurrencyContext';
+import { BoardPlan, BOARD_PLAN_LABELS, ResidencyType, OFFICIAL_RATE_CARD } from '../data/rates';
 
 interface BookingSummaryProps {
   room: Room;
@@ -10,6 +12,8 @@ interface BookingSummaryProps {
   checkOut: string;
   nights: number;
   guests: number;
+  residencyOverride?: ResidencyType;
+  boardPlanOverride?: BoardPlan;
   onConfirm?: () => void;
   confirmLoading?: boolean;
   showConfirmButton?: boolean;
@@ -23,15 +27,28 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
   checkOut,
   nights,
   guests,
+  residencyOverride,
+  boardPlanOverride,
   onConfirm,
   confirmLoading = false,
   showConfirmButton = true,
   isConfirmed = false,
   reference,
 }) => {
+  const currencyCtx = useCurrency();
+  const activeResidency = residencyOverride || currencyCtx.residency;
+  const activePlan = boardPlanOverride || currencyCtx.boardPlan;
+
+  const isResident = activeResidency === 'resident';
   const effectiveNights = nights > 0 ? nights : 1;
-  const subtotal = room.price * effectiveNights;
-  const subtotalKsh = room.priceKsh * effectiveNights;
+
+  const rateCat = OFFICIAL_RATE_CARD[room.rateCategory] || OFFICIAL_RATE_CARD.double;
+  const residentRate = rateCat.resident.rackRate[activePlan];
+  const nonResidentRate = rateCat.nonResident[activePlan];
+
+  const ratePerNight = isResident ? residentRate : nonResidentRate;
+  const subtotal = ratePerNight * effectiveNights;
+  const planInfo = BOARD_PLAN_LABELS[activePlan];
 
   return (
     <div
@@ -40,10 +57,15 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
     >
       {/* Header */}
       <div className="border-b border-[#E8DDC7]/15 pb-4">
-        <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#B68A52] block mb-1">
-          {isConfirmed ? 'CONFIRMED RESERVATION' : 'RESERVATION SUMMARY'}
-        </span>
-        <h3 className="font-serif text-2xl text-[#E8DDC7] font-light">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#B68A52] block">
+            {isConfirmed ? 'CONFIRMED RESERVATION' : 'RESERVATION SUMMARY'}
+          </span>
+          <span className="text-[10px] font-sans uppercase tracking-wider px-2 py-0.5 bg-[#101914] border border-[#E8DDC7]/20 text-[#E8DDC7]">
+            {isResident ? '🇰🇪 Kenyan Resident' : '🌐 Non-Resident'}
+          </span>
+        </div>
+        <h3 className="font-serif text-2xl text-[#E8DDC7] font-light mt-1">
           {room.name}
         </h3>
         {reference && (
@@ -66,7 +88,22 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
         <div className="text-xs font-sans space-y-1">
           <div className="text-[#E8DDC7] font-medium">{room.bedType}</div>
           <div className="text-[#E8DDC7]/60">{room.view}</div>
-          <div className="text-[#B68A52] font-semibold">{room.priceFormatted}</div>
+          <div className="text-[#B68A52] font-semibold">
+            {isResident ? `KSh ${residentRate.toLocaleString()} / night` : `$${nonResidentRate} USD / night`}
+          </div>
+        </div>
+      </div>
+
+      {/* Board Plan Selected Badge */}
+      <div className="bg-[#101914] p-3 border border-[#B68A52]/30 flex items-center gap-3">
+        <Utensils className="w-4 h-4 text-[#B68A52] flex-shrink-0" />
+        <div className="text-xs font-sans">
+          <span className="text-[10px] uppercase tracking-wider text-[#B68A52] block font-semibold">
+            Meal Plan: {planInfo.name}
+          </span>
+          <span className="text-[#E8DDC7]/70 text-[11px] block">
+            {planInfo.subtitle}
+          </span>
         </div>
       </div>
 
@@ -118,34 +155,38 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
       {/* Price Calculations */}
       <div className="border-t border-[#E8DDC7]/15 pt-4 space-y-2.5 text-xs font-sans">
         <div className="flex justify-between text-[#E8DDC7]/75">
-          <span>Rate per night</span>
-          <span>${room.price} USD</span>
+          <span>Rate per night ({isResident ? 'KSh' : 'USD'})</span>
+          <span>{isResident ? `KSh ${residentRate.toLocaleString()}` : `$${nonResidentRate} USD`}</span>
         </div>
         <div className="flex justify-between text-[#E8DDC7]/75">
           <span>Nights</span>
           <span>× {effectiveNights}</span>
         </div>
         <div className="flex justify-between text-[#E8DDC7]/75">
-          <span>Taxes & Hotel Levies</span>
+          <span>Government Levies & VAT</span>
           <span className="text-[#B68A52]">Included in rate</span>
         </div>
         <div className="flex justify-between text-[#E8DDC7]/75">
-          <span>Breakfast</span>
-          <span className="text-[#B68A52]">Complimentary</span>
+          <span>Meal Plan</span>
+          <span className="text-[#B68A52]">{planInfo.name}</span>
         </div>
 
         {/* Grand Total */}
         <div className="border-t border-[#E8DDC7]/20 pt-3 flex items-baseline justify-between">
           <div>
             <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#E8DDC7] block">
-              Total Amount
+              Total Amount Due
             </span>
-            <span className="text-[11px] text-[#B68A52]">
-              approx. KSh {subtotalKsh.toLocaleString()}
+            <span className="text-[11px] text-[#E8DDC7]/60">
+              {isResident ? 'Quoted in Kenya Shillings (KSh)' : 'Quoted in US Dollars (USD)'}
             </span>
           </div>
           <div className="font-serif text-3xl text-[#E8DDC7] font-semibold">
-            ${subtotal} <span className="text-xs font-sans text-[#B68A52]">USD</span>
+            {isResident ? (
+              <span>KSh {subtotal.toLocaleString()}</span>
+            ) : (
+              <span>${subtotal} <span className="text-xs font-sans text-[#B68A52]">USD</span></span>
+            )}
           </div>
         </div>
       </div>
@@ -153,7 +194,7 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
       {/* Trust Badge */}
       <div className="flex items-center gap-2 text-[11px] font-sans text-[#E8DDC7]/60 bg-[#101914] p-3 border border-[#E8DDC7]/10">
         <ShieldCheck className="w-4 h-4 text-[#B68A52] flex-shrink-0" />
-        <span>No advance payment needed today. Pay directly upon arrival at Tsavo Inn.</span>
+        <span>No advance credit card deposit needed. Pay directly upon arrival at Tsavo Inn.</span>
       </div>
 
       {/* Confirm Button */}

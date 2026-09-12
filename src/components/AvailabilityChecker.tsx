@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, Users, CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
 import { useRouter } from '../lib/router';
 import { ROOMS, Room } from '../data/rooms';
+import { useCurrency } from '../context/CurrencyContext';
 import {
   checkRoomAvailability,
   AvailabilityResult,
@@ -59,6 +60,8 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({
 
   const selectedRoomObj = ROOMS.find((r) => r.id === roomId) || ROOMS[0];
   const nights = calculateNights(checkIn, checkOut);
+  const { isResident, getRoomPrice } = useCurrency();
+  const selectedRoomPrice = getRoomPrice(selectedRoomObj.rateCategory);
 
   const handleCheck = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -126,11 +129,14 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({
             }}
             className="w-full bg-[#101914] border border-[#E8DDC7]/25 text-[#E8DDC7] px-3.5 py-3 text-xs font-sans focus:outline-none focus:border-[#B68A52] transition-colors"
           >
-            {ROOMS.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.name} — {r.priceFormatted} (Max {r.maxGuests} Guests)
-              </option>
-            ))}
+            {ROOMS.map((r) => {
+              const rPrice = getRoomPrice(r.rateCategory);
+              return (
+                <option key={r.id} value={r.id}>
+                  {r.name} — {rPrice.formatted} (Max {r.maxGuests} Guests)
+                </option>
+              );
+            })}
           </select>
         </div>
 
@@ -258,13 +264,14 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({
               <div className="flex items-center justify-between pt-2 border-t border-[#E8DDC7]/10">
                 <div>
                   <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/60 block">
-                    Estimated Total
+                    Estimated Total ({isResident ? 'Kenyan Resident · KSh' : 'Non-Resident · USD'})
                   </span>
                   <span className="font-serif text-2xl text-[#E8DDC7] font-semibold">
-                    ${selectedRoomObj.price * result.nights}{' '}
-                    <span className="text-xs font-sans text-[#B68A52]">
-                      (approx. KSh {(selectedRoomObj.priceKsh * result.nights).toLocaleString()})
-                    </span>
+                    {isResident ? (
+                      `KSh ${(selectedRoomPrice.amount * result.nights).toLocaleString()}`
+                    ) : (
+                      `$${selectedRoomPrice.amount * result.nights} USD`
+                    )}
                   </span>
                 </div>
 

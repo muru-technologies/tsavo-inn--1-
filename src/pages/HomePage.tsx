@@ -8,6 +8,7 @@ import { ROOMS } from '../data/rooms';
 import { HOTEL_INFO } from '../data/hotel';
 import { Link } from '../lib/router';
 import { NextImage } from '../components/NextImage';
+import { CurrencyToggle } from '../components/CurrencyToggle';
 import { ArrowRight, Waves, Utensils, Users, Trees, ShieldCheck, Sparkles, Compass } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
@@ -99,13 +100,16 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            <Link
-              href="/rooms"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-[#E8DDC7]/30 hover:border-[#B68A52] text-xs font-sans uppercase tracking-[0.25em] text-[#E8DDC7] hover:text-[#B68A52] transition-colors"
-            >
-              <span>VIEW ALL ROOMS</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <CurrencyToggle compact />
+              <Link
+                href="/rooms"
+                className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#E8DDC7]/30 hover:border-[#B68A52] text-xs font-sans uppercase tracking-[0.2em] text-[#E8DDC7] hover:text-[#B68A52] transition-colors"
+              >
+                <span>VIEW ALL ROOMS</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

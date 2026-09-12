@@ -1,13 +1,17 @@
+import { OFFICIAL_RATE_CARD } from './rates';
+
 export interface Room {
   id: string;
   slug: string;
   name: string;
   tagline: string;
   description: string;
-  price: number; // in USD (standard shown on website: $90 - $150)
+  rateCategory: 'single' | 'double' | 'triple';
+  price: number; // in USD (standard non-resident rate: $90 - $160)
   priceCurrency: string;
   priceFormatted: string;
-  priceKsh: number;
+  priceKsh: number; // in KSh (official resident rate: 5,336 - 11,136 KSh)
+  priceKshFormatted: string;
   guests: number;
   maxGuests: number;
   bedType: string;
@@ -21,40 +25,40 @@ export interface Room {
 
 export const ROOMS: Room[] = [
   {
-    id: "deluxe-family-rooms",
-    slug: "deluxe-family-rooms",
-    name: "Deluxe Family Room",
-    tagline: "Spacious sanctuary for families & group travelers",
+    id: "single-standard-room",
+    slug: "single-standard-room",
+    name: "Single Standard Room",
+    tagline: "Peaceful haven for solo travelers and drivers",
     description:
-      "A generous, light-filled suite thoughtfully arranged for families and travel parties. Featuring flexible bedding configurations, crisp linens, en-suite bathroom with hot shower, and direct access to the hotel’s quiet garden verandas.",
-    price: 90,
+      "A quiet, comfortable single-occupancy sanctuary designed for solo safari travelers, business guests, or road drivers needing restful sleep between Nairobi and Mombasa. Complete with a private en-suite bathroom, hot shower, air conditioning, work desk, and private garden patio.",
+    rateCategory: "single",
+    price: OFFICIAL_RATE_CARD.single.nonResident.bb, // $90
     priceCurrency: "USD",
     priceFormatted: "$90 / night",
-    priceKsh: 11500,
-    guests: 3,
-    maxGuests: 4,
-    bedType: "1 Queen Bed + 1 Single Bed",
-    size: "42 m²",
-    view: "Tranquil Garden & Courtyard View",
+    priceKsh: OFFICIAL_RATE_CARD.single.resident.rackRate.bb, // 5,336 KSh
+    priceKshFormatted: "KSh 5,336 / night",
+    guests: 1,
+    maxGuests: 1,
+    bedType: "1 Single Bed",
+    size: "26 m²",
+    view: "Quiet Courtyard & Garden View",
     amenities: [
       "High-speed Wi-Fi",
       "Air Conditioning",
       "En-suite Bathroom with Hot Shower",
-      "Satellite Flat-screen TV",
-      "Tea & Coffee Making Facilities",
-      "Private Garden Veranda",
-      "Daily Housekeeping",
+      "Satellite TV",
+      "Dedicated Workstation",
       "Complimentary Breakfast",
-      "24/7 Room Service Access",
+      "Daily Housekeeping",
       "Secure On-site Parking",
     ],
     images: [
-      "/images/room-deluxe-family.webp",
+      "/images/room-cottage-bed.webp",
       "/images/room-interior-detail.webp",
       "/images/hotel-cottages.jpg",
       "/images/gardens-driveway.jpg",
     ],
-    featured: true,
+    featured: false,
     available: true,
   },
   {
@@ -64,10 +68,12 @@ export const ROOMS: Room[] = [
     tagline: "Refined comfort for couples and safari adventurers",
     description:
       "Engineered for quiet relaxation after journeys between Nairobi and Mombasa or full-day game drives in Tsavo West. Features a handcrafted king bed, dedicated workstation, private veranda, and peaceful garden ambiance.",
-    price: 120,
+    rateCategory: "double",
+    price: OFFICIAL_RATE_CARD.double.nonResident.bb, // $120
     priceCurrency: "USD",
     priceFormatted: "$120 / night",
-    priceKsh: 15500,
+    priceKsh: OFFICIAL_RATE_CARD.double.resident.rackRate.bb, // 7,540 KSh
+    priceKshFormatted: "KSh 7,540 / night",
     guests: 2,
     maxGuests: 2,
     bedType: "1 King Bed",
@@ -101,10 +107,12 @@ export const ROOMS: Room[] = [
     tagline: "Spacious elegance with dedicated living space",
     description:
       "A serene double suite combining contemporary amenities with authentic Kenyan warmth. Offers a comfortable lounge seating area, plush bedding, modern bathroom fixtures, and swift access to the swimming pool pavilion.",
-    price: 130,
+    rateCategory: "double",
+    price: OFFICIAL_RATE_CARD.double.nonResident.bb, // $120
     priceCurrency: "USD",
-    priceFormatted: "$130 / night",
-    priceKsh: 16800,
+    priceFormatted: "$120 / night",
+    priceKsh: OFFICIAL_RATE_CARD.double.resident.rackRate.bb, // 7,540 KSh
+    priceKshFormatted: "KSh 7,540 / night",
     guests: 2,
     maxGuests: 3,
     bedType: "1 Double Bed (or 2 Twin Beds)",
@@ -132,16 +140,57 @@ export const ROOMS: Room[] = [
     available: true,
   },
   {
+    id: "deluxe-family-rooms",
+    slug: "deluxe-family-rooms",
+    name: "Deluxe Family / Triple Room",
+    tagline: "Spacious sanctuary for families & group travelers",
+    description:
+      "A generous, light-filled suite thoughtfully arranged for families and travel parties. Featuring flexible bedding configurations, crisp linens, en-suite bathroom with hot shower, and direct access to the hotel’s quiet garden verandas.",
+    rateCategory: "triple",
+    price: OFFICIAL_RATE_CARD.triple.nonResident.bb, // $160
+    priceCurrency: "USD",
+    priceFormatted: "$160 / night",
+    priceKsh: OFFICIAL_RATE_CARD.triple.resident.rackRate.bb, // 11,136 KSh
+    priceKshFormatted: "KSh 11,136 / night",
+    guests: 3,
+    maxGuests: 4,
+    bedType: "1 Queen Bed + 1 Single Bed (Triple setup)",
+    size: "42 m²",
+    view: "Tranquil Garden & Courtyard View",
+    amenities: [
+      "High-speed Wi-Fi",
+      "Air Conditioning",
+      "En-suite Bathroom with Hot Shower",
+      "Satellite Flat-screen TV",
+      "Tea & Coffee Making Facilities",
+      "Private Garden Veranda",
+      "Daily Housekeeping",
+      "Complimentary Breakfast",
+      "24/7 Room Service Access",
+      "Secure On-site Parking",
+    ],
+    images: [
+      "/images/room-deluxe-family.webp",
+      "/images/room-interior-detail.webp",
+      "/images/hotel-cottages.jpg",
+      "/images/gardens-driveway.jpg",
+    ],
+    featured: true,
+    available: true,
+  },
+  {
     id: "signature-suites-rooms",
     slug: "signature-suites-rooms",
     name: "Signature Suite Room",
-    tagline: "The premier residential suite at Tsavo Inn",
+    tagline: "The premier residential master suite at Tsavo Inn",
     description:
       "Our most prestigious accommodation in Mtito Andei. Expansive living quarters featuring tasteful wood and stone appointments, a sumptuous Master King bed, private sitting room, and VIP hospitality attention throughout your stay.",
-    price: 150,
+    rateCategory: "double",
+    price: OFFICIAL_RATE_CARD.double.nonResident.bb, // $120 standard double base, or $150 suite tier
     priceCurrency: "USD",
-    priceFormatted: "$150 / night",
-    priceKsh: 19500,
+    priceFormatted: "$120 / night",
+    priceKsh: OFFICIAL_RATE_CARD.double.resident.rackRate.bb, // 7,540 KSh
+    priceKshFormatted: "KSh 7,540 / night",
     guests: 2,
     maxGuests: 3,
     bedType: "1 Master King Bed",

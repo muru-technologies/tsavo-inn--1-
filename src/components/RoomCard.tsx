@@ -3,6 +3,7 @@ import { Users, BedDouble, ArrowRight, Eye, Check } from 'lucide-react';
 import { Room } from '../data/rooms';
 import { Link } from '../lib/router';
 import { NextImage } from './NextImage';
+import { useCurrency } from '../context/CurrencyContext';
 
 interface RoomCardProps {
   room: Room;
@@ -10,6 +11,9 @@ interface RoomCardProps {
 }
 
 export const RoomCard: React.FC<RoomCardProps> = ({ room, featuredLayout = false }) => {
+  const { isResident, getRoomPrice } = useCurrency();
+  const priceInfo = getRoomPrice(room.rateCategory);
+
   return (
     <article
       id={`room-card-${room.id}`}
@@ -30,12 +34,13 @@ export const RoomCard: React.FC<RoomCardProps> = ({ room, featuredLayout = false
         <div className="absolute inset-0 bg-gradient-to-t from-[#18251e] via-transparent to-transparent opacity-80 pointer-events-none" />
 
         {/* Price Badge */}
-        <div className="absolute top-4 right-4 bg-[#101914]/90 backdrop-blur-md px-3.5 py-1.5 border border-[#B68A52]/40 text-right">
-          <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/60 block leading-none">
-            FROM
+        <div className="absolute top-4 right-4 bg-[#101914]/95 backdrop-blur-md px-3.5 py-1.5 border border-[#B68A52]/50 text-right shadow-lg">
+          <span className="text-[9px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/60 block leading-none">
+            {isResident ? 'KENYAN RESIDENT' : 'NON-RESIDENT'}
           </span>
           <span className="font-serif text-lg text-[#B68A52] font-semibold">
-            {room.priceFormatted}
+            {priceInfo.formatted}
+            <span className="text-[10px] font-sans text-[#E8DDC7]/60 ml-1 font-normal">/ night</span>
           </span>
         </div>
 

@@ -2,40 +2,34 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import { Link } from '../lib/router';
-import heroAerial from '../assets/images/hero-aerial.jpg';
+import { HOTEL_INFO } from '../data/hotel';
 
 export const Hero: React.FC = () => {
   return (
     <section className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden bg-[#101914] text-[#E8DDC7]">
-
       {/* Background Image Container with Cinematic Zoom */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <motion.div
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
-          transition={{
-            duration: 7,
-            ease: [0.16, 1, 0.3, 1],
-          }}
+          transition={{ duration: 7, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full h-full"
         >
           <img
-            src={heroAerial}
+            src="/images/hero-aerial.jpg"
             alt="Tsavo Inn Aerial Property View"
+            referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center filter brightness-[0.62] contrast-[1.08]"
           />
         </motion.div>
 
-        {/* Dark Gradient Overlay */}
+        {/* Sophisticated Dark Gradient & Vignette Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#101914] via-[#101914]/40 to-[#101914]/70" />
-
-        {/* Vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(16,25,20,0.8)_100%)]" />
       </div>
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-16 flex flex-col items-center">
-
         {/* Geographic Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -44,7 +38,6 @@ export const Hero: React.FC = () => {
           className="inline-flex items-center gap-2.5 px-4 py-1.5 border border-[#B68A52]/40 bg-[#101914]/60 backdrop-blur-md mb-6 sm:mb-8"
         >
           <Compass className="w-3.5 h-3.5 text-[#B68A52]" />
-
           <span className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.35em] text-[#E8DDC7] font-medium">
             MTITO ANDEI · KENYA
           </span>
@@ -60,7 +53,7 @@ export const Hero: React.FC = () => {
           TSAVO INN
         </motion.h1>
 
-        {/* Subtitle */}
+        {/* Poetic Subtitle */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -70,14 +63,12 @@ export const Hero: React.FC = () => {
           <p className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#B68A52] font-light">
             THE GATEWAY TO THE WILD
           </p>
-
           <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.25em] text-[#E8DDC7]/80 font-light max-w-xl mx-auto">
-            Where the journey slows down between Nairobi and Mombasa ·
-            Historic sanctuary for rest & discovery
+            Where the journey slows down between Nairobi and Mombasa · Historic sanctuary for rest & discovery
           </p>
         </motion.div>
 
-        {/* Action Buttons */}
+        {/* Primary Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -102,7 +93,7 @@ export const Hero: React.FC = () => {
           </Link>
         </motion.div>
 
-        {/* Trust Badge */}
+        {/* Subtle trust badge */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -110,12 +101,8 @@ export const Hero: React.FC = () => {
           className="mt-12 sm:mt-16 flex items-center gap-2 text-[11px] font-sans text-[#E8DDC7]/60 tracking-wider"
         >
           <ShieldCheck className="w-3.5 h-3.5 text-[#B68A52]" />
-
-          <span>
-            Direct Hotel Reservation · Instant Confirmation · Best Rate Verified
-          </span>
+          <span>Direct Hotel Reservation · Instant Confirmation · Best Rate Verified</span>
         </motion.div>
-
       </div>
     </section>
   );

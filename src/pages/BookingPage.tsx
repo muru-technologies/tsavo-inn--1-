@@ -5,8 +5,11 @@ import { BookingForm } from '../components/BookingForm';
 import { BookingSummary } from '../components/BookingSummary';
 import { calculateNights, checkRoomAvailability, formatDisplayDate } from '../lib/availability';
 import { GuestDetails, buildBookingObject, saveBooking } from '../lib/booking';
-import { Calendar, Users, BedDouble, CheckCircle2, ArrowLeft, ShieldCheck, Check } from 'lucide-react';
+import { Calendar, Users, BedDouble, CheckCircle2, ArrowLeft, ShieldCheck, Check, Utensils } from 'lucide-react';
 import { NextImage } from '../components/NextImage';
+import { useCurrency } from '../context/CurrencyContext';
+import { CurrencyToggle } from '../components/CurrencyToggle';
+import { BoardPlan, BOARD_PLAN_LABELS } from '../data/rates';
 
 export const BookingPage: React.FC = () => {
   const router = useRouter();
@@ -18,12 +21,16 @@ export const BookingPage: React.FC = () => {
   const paramCheckOut = searchParams.get('checkOut');
   const paramGuests = parseInt(searchParams.get('guests') || '2', 10);
 
+  const paramPlan = (searchParams.get('boardPlan') as BoardPlan) || undefined;
+
   const today = new Date();
   const tomorrow = new Date(today);
   tomorrow.setDate(today.getDate() + 1);
   const twoDaysLater = new Date(today);
   twoDaysLater.setDate(today.getDate() + 3);
   const formatDateStr = (d: Date) => d.toISOString().split('T')[0];
+
+  const { residency, isResident, boardPlan, setBoardPlan, getRoomPrice } = useCurrency();
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedRoomId, setSelectedRoomId] = useState<string>(paramRoomId);
@@ -43,7 +50,10 @@ export const BookingPage: React.FC = () => {
     if (paramCheckIn) setCheckIn(paramCheckIn);
     if (paramCheckOut) setCheckOut(paramCheckOut);
     if (paramGuests) setGuests(paramGuests);
-  }, [paramRoomId, paramCheckIn, paramCheckOut, paramGuests]);
+    if (paramPlan && (paramPlan === 'bb' || paramPlan === 'hb' || paramPlan === 'fb')) {
+      setBoardPlan(paramPlan);
+    }
+  }, [paramRoomId, paramCheckIn, paramCheckOut, paramGuests, paramPlan]);
 
   const handleGuestSubmit = (details: GuestDetails) => {
     setGuestDetails(details);
@@ -55,8 +65,8 @@ export const BookingPage: React.FC = () => {
     if (!guestDetails) return;
     setSubmitting(true);
 
-    // Build formal booking entity
-    const booking = buildBookingObject(room, checkIn, checkOut, guestDetails);
+    // Build formal booking entity with residency and board plan
+    const booking = buildBookingObject(room, checkIn, checkOut, guestDetails, residency, boardPlan);
 
     // Simulate server dispatch delay
     await new Promise((resolve) => setTimeout(resolve, 600));
@@ -149,42 +159,92 @@ export const BookingPage: React.FC = () => {
                 </p>
               </div>
 
+              {/* Residency Selection Banner */}
+              <div className="bg-[#101914] p-4 border border-[#E8DDC7]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#B68A52] block font-semibold">
+                    Guest Residency / Tariff
+                  </span>
+                  <p className="text-xs text-[#E8DDC7]/70">
+                    {isResident ? 'Kenyan Resident rates (KSh)' : 'Non-Resident rates (USD $)'}
+                  </p>
+                </div>
+                <CurrencyToggle compact />
+              </div>
+
               {/* Room Cards Choice */}
               <div className="space-y-3">
                 <label className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/80 block">
                   Select Sanctuary Room:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {ROOMS.map((r) => (
-                    <div
-                      key={r.id}
-                      onClick={() => setSelectedRoomId(r.id)}
-                      className={`p-3.5 border transition-all cursor-pointer flex flex-col justify-between ${
-                        selectedRoomId === r.id
-                          ? 'border-[#B68A52] bg-[#101914] ring-1 ring-[#B68A52]'
-                          : 'border-[#E8DDC7]/15 bg-[#101914]/60 hover:border-[#E8DDC7]/40'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h4 className="font-serif text-lg text-[#E8DDC7] font-medium leading-snug">
-                            {r.name}
-                          </h4>
-                          <span className="text-[10px] font-sans uppercase text-[#B68A52] tracking-wider block">
-                            Up to {r.guests} guests
-                          </span>
-                        </div>
-                        {selectedRoomId === r.id && (
-                          <div className="w-5 h-5 rounded-full bg-[#B68A52] text-[#101914] flex items-center justify-center flex-shrink-0">
-                            <Check className="w-3 h-3 stroke-[3]" />
+                  {ROOMS.map((r) => {
+                    const rPrice = getRoomPrice(r.rateCategory, boardPlan);
+                    return (
+                      <div
+                        key={r.id}
+                        onClick={() => setSelectedRoomId(r.id)}
+                        className={`p-3.5 border transition-all cursor-pointer flex flex-col justify-between ${
+                          selectedRoomId === r.id
+                            ? 'border-[#B68A52] bg-[#101914] ring-1 ring-[#B68A52]'
+                            : 'border-[#E8DDC7]/15 bg-[#101914]/60 hover:border-[#E8DDC7]/40'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <h4 className="font-serif text-lg text-[#E8DDC7] font-medium leading-snug">
+                              {r.name}
+                            </h4>
+                            <span className="text-[10px] font-sans uppercase text-[#B68A52] tracking-wider block">
+                              Up to {r.guests} guests
+                            </span>
                           </div>
-                        )}
+                          {selectedRoomId === r.id && (
+                            <div className="w-5 h-5 rounded-full bg-[#B68A52] text-[#101914] flex items-center justify-center flex-shrink-0">
+                              <Check className="w-3 h-3 stroke-[3]" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="font-serif text-base text-[#E8DDC7] mt-2 pt-2 border-t border-[#E8DDC7]/10 flex items-baseline justify-between">
+                          <span className="font-semibold">{rPrice.formatted}</span>
+                          <span className="text-[10px] font-sans text-[#E8DDC7]/50 uppercase">/ night</span>
+                        </div>
                       </div>
-                      <div className="font-serif text-base text-[#E8DDC7] mt-2 pt-2 border-t border-[#E8DDC7]/10">
-                        {r.priceFormatted}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Meal Plan Choice */}
+              <div className="space-y-2">
+                <label className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/80 block flex items-center gap-1.5">
+                  <Utensils className="w-3.5 h-3.5 text-[#B68A52]" />
+                  <span>Choose Meal Plan:</span>
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['bb', 'hb', 'fb'] as const).map((planKey) => {
+                    const isSelected = boardPlan === planKey;
+                    const planPrice = getRoomPrice(room.rateCategory, planKey);
+                    return (
+                      <button
+                        key={planKey}
+                        type="button"
+                        onClick={() => setBoardPlan(planKey)}
+                        className={`p-2.5 text-center border transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#B68A52] text-[#101914] border-[#B68A52] font-semibold'
+                            : 'bg-[#101914] text-[#E8DDC7]/80 border-[#E8DDC7]/20 hover:border-[#B68A52]'
+                        }`}
+                      >
+                        <span className="block text-[11px] font-sans uppercase">
+                          {planKey === 'bb' ? 'Bed & B/Fast' : planKey === 'hb' ? 'Half Board' : 'Full Board'}
+                        </span>
+                        <span className="block text-[10px] opacity-90 mt-0.5 font-mono">
+                          {planPrice.formatted}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

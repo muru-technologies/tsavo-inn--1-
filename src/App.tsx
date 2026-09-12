@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { RouterProvider, usePathname } from './lib/router';
+import { CurrencyProvider } from './context/CurrencyContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 
@@ -97,7 +98,9 @@ const RouteDispatcher: React.FC = () => {
 export default function App() {
   return (
     <RouterProvider>
-      <RouteDispatcher />
+      <CurrencyProvider>
+        <RouteDispatcher />
+      </CurrencyProvider>
     </RouterProvider>
   );
 }

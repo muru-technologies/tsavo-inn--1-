@@ -4,6 +4,7 @@ import { Link, usePathname } from '../lib/router';
 import { HOTEL_INFO } from '../data/hotel';
 import { NextImage } from './NextImage';
 import { MobileMenu } from './MobileMenu';
+import { CurrencyToggle } from './CurrencyToggle';
 
 export const Header: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -83,8 +84,10 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          {/* Desktop Direct Phone & Book Now Action */}
-          <div className="hidden lg:flex items-center gap-6">
+          {/* Desktop Direct Phone, Currency Toggle & Book Now Action */}
+          <div className="hidden lg:flex items-center gap-5">
+            <CurrencyToggle compact />
+
             <a
               href={`tel:${HOTEL_INFO.contact.phone}`}
               className="flex items-center gap-2 text-xs font-sans text-[#E8DDC7]/70 hover:text-white transition-colors"
@@ -104,23 +107,25 @@ export const Header: React.FC = () => {
             </Link>
           </div>
 
-          {/* Mobile Right Controls: Book Icon & Hamburger */}
-          <div className="flex items-center gap-3 lg:hidden">
+          {/* Mobile Right Controls: Currency Toggle & Hamburger */}
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <CurrencyToggle compact />
+
             <Link
               href="/booking"
               id="mobile-header-book-btn"
-              className="px-3.5 py-2 text-[11px] font-sans uppercase tracking-[0.2em] font-medium text-[#101914] bg-[#E8DDC7] hover:bg-[#B68A52] hover:text-white transition-colors border border-[#E8DDC7]"
+              className="px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.15em] font-medium text-[#101914] bg-[#E8DDC7] hover:bg-[#B68A52] hover:text-white transition-colors border border-[#E8DDC7]"
             >
-              BOOK NOW
+              BOOK
             </Link>
 
             <button
               id="mobile-menu-toggle"
               onClick={() => setMobileMenuOpen(true)}
-              className="w-10 h-10 border border-[#E8DDC7]/20 flex items-center justify-center text-[#E8DDC7] hover:text-white hover:border-[#B68A52] transition-colors"
+              className="w-9 h-9 border border-[#E8DDC7]/20 flex items-center justify-center text-[#E8DDC7] hover:text-white hover:border-[#B68A52] transition-colors"
               aria-label="Open Navigation Menu"
             >
-              <Menu className="w-5 h-5 stroke-[1.5]" />
+              <Menu className="w-4 h-4 stroke-[1.5]" />
             </button>
           </div>
         </div>

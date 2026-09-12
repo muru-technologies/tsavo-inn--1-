@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { RoomGallery } from '../components/RoomGallery';
 import { AvailabilityChecker } from '../components/AvailabilityChecker';
+import { CurrencyToggle } from '../components/CurrencyToggle';
 import { getRoomById, ROOMS, Room } from '../data/rooms';
 import { Link, useRouter, usePathname } from '../lib/router';
-import { Users, BedDouble, Maximize, Compass, Check, Calendar, ArrowLeft, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
+import { Users, BedDouble, Maximize, Compass, Check, Calendar, ArrowLeft, ArrowRight, ShieldCheck, Phone, Utensils } from 'lucide-react';
 import { HOTEL_INFO } from '../data/hotel';
+import { useCurrency } from '../context/CurrencyContext';
+import { BoardPlan, BOARD_PLAN_LABELS, OFFICIAL_RATE_CARD } from '../data/rates';
 
 interface RoomDetailPageProps {
   roomId?: string;
@@ -18,7 +21,8 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
   const derivedId = propRoomId || pathname.replace('/rooms/', '').replace(/\/$/, '');
   const room = getRoomById(derivedId) || ROOMS[0];
 
-  // Other rooms for suggestions
+  const { isResident, getRoomPrice, boardPlan, setBoardPlan } = useCurrency();
+  const currentPrice = getRoomPrice(room.rateCategory, boardPlan);
   const otherRooms = ROOMS.filter((r) => r.id !== room.id);
 
   return (
@@ -147,28 +151,73 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
           {/* Right Column: Pricing Card & Availability Engine */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
             {/* Price Header Card */}
-            <div className="bg-[#18251e] border border-[#E8DDC7]/25 p-6 shadow-xl flex items-center justify-between">
-              <div>
-                <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#E8DDC7]/60 block">
-                  NIGHTLY RATE
-                </span>
-                <span className="font-serif text-4xl text-[#E8DDC7] font-semibold">
-                  ${room.price}
-                  <span className="text-xs font-sans text-[#B68A52] font-normal ml-1.5">
-                    USD / night
+            <div className="bg-[#18251e] border border-[#E8DDC7]/25 p-6 shadow-xl space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E8DDC7]/15">
+                <div>
+                  <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#B68A52] block font-medium">
+                    {isResident ? 'KENYAN RESIDENT TARIFF' : 'NON-RESIDENT TARIFF'}
                   </span>
-                </span>
-                <span className="text-[11px] font-sans text-[#E8DDC7]/50 block mt-0.5">
-                  approx. KSh {room.priceKsh.toLocaleString()}
-                </span>
+                  <span className="text-xs text-[#E8DDC7]/60">
+                    Official Published Rate
+                  </span>
+                </div>
+                <CurrencyToggle compact />
               </div>
 
-              <Link
-                href={`/booking?roomId=${room.id}`}
-                className="px-6 py-3.5 bg-[#E8DDC7] hover:bg-[#B68A52] text-[#101914] hover:text-white font-sans text-xs uppercase tracking-[0.2em] font-semibold transition-all shadow-xl border border-[#E8DDC7]"
-              >
-                BOOK THIS ROOM
-              </Link>
+              {/* Board Plan Selector */}
+              <div>
+                <label className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/70 block mb-2 flex items-center gap-1.5">
+                  <Utensils className="w-3.5 h-3.5 text-[#B68A52]" />
+                  <span>Select Board Plan:</span>
+                </label>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {(['bb', 'hb', 'fb'] as const).map((planKey) => {
+                    const planPrice = getRoomPrice(room.rateCategory, planKey);
+                    const isSelected = boardPlan === planKey;
+                    return (
+                      <button
+                        key={planKey}
+                        type="button"
+                        onClick={() => setBoardPlan(planKey)}
+                        className={`p-2.5 text-center border transition-all ${
+                          isSelected
+                            ? 'bg-[#B68A52] text-[#101914] border-[#B68A52] font-semibold'
+                            : 'bg-[#101914] text-[#E8DDC7]/80 border-[#E8DDC7]/20 hover:border-[#B68A52]'
+                        }`}
+                      >
+                        <span className="block text-[11px] font-sans uppercase font-medium">
+                          {planKey === 'bb' ? 'Bed & B/Fast' : planKey === 'hb' ? 'Half Board' : 'Full Board'}
+                        </span>
+                        <span className="block text-[10px] opacity-90 mt-0.5">
+                          {planPrice.formatted}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Current Price Display & Book Action */}
+              <div className="pt-2 border-t border-[#E8DDC7]/10 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#E8DDC7]/60 block">
+                    {currentPrice.planName}
+                  </span>
+                  <span className="font-serif text-3xl sm:text-4xl text-[#E8DDC7] font-semibold">
+                    {currentPrice.formatted}
+                    <span className="text-xs font-sans text-[#B68A52] font-normal ml-1.5">
+                      / night
+                    </span>
+                  </span>
+                </div>
+
+                <Link
+                  href={`/booking?roomId=${room.id}&boardPlan=${boardPlan}`}
+                  className="px-5 py-3 bg-[#E8DDC7] hover:bg-[#B68A52] text-[#101914] hover:text-white font-sans text-xs uppercase tracking-[0.2em] font-semibold transition-all shadow-xl border border-[#E8DDC7]"
+                >
+                  BOOK ROOM
+                </Link>
+              </div>
             </div>
 
             {/* Embedded Availability Checker */}

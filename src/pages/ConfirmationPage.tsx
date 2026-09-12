@@ -214,28 +214,43 @@ export const ConfirmationPage: React.FC = () => {
             </div>
 
             <div className="space-y-2 bg-[#101914] p-4 border border-[#E8DDC7]/10">
-              <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#B68A52] block">
-                FINANCIAL BREAKDOWN
-              </span>
-              <div className="flex justify-between text-[#E8DDC7]/75">
-                <span>Room rate ({booking.nights} nights @ ${booking.pricePerNight})</span>
-                <span>${booking.total} USD</span>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#B68A52] block">
+                  FINANCIAL BREAKDOWN
+                </span>
+                <span className="text-[10px] uppercase font-mono px-2 py-0.5 bg-[#18251e] border border-[#E8DDC7]/20 text-[#E8DDC7]">
+                  {booking.residency === 'non-resident' ? 'Non-Resident (USD)' : 'Kenyan Resident (KSh)'}
+                </span>
               </div>
               <div className="flex justify-between text-[#E8DDC7]/75">
-                <span>Kenya Government Hotel Levies & VAT</span>
-                <span className="text-[#B68A52]">Included</span>
+                <span>
+                  Room rate ({booking.nights} {booking.nights === 1 ? 'night' : 'nights'} @ {booking.formattedPricePerNight || `${booking.currency} ${booking.pricePerNight}`})
+                </span>
+                <span>{booking.formattedTotal || `${booking.currency} ${booking.total.toLocaleString()}`}</span>
               </div>
               <div className="flex justify-between text-[#E8DDC7]/75">
-                <span>Full Breakfast Buffet</span>
-                <span className="text-[#B68A52]">Complimentary</span>
+                <span>Meal Plan</span>
+                <span className="text-[#B68A52]">{booking.boardPlanName || 'Bed & Breakfast'}</span>
+              </div>
+              <div className="flex justify-between text-[#E8DDC7]/75">
+                <span>Government Levies & VAT</span>
+                <span className="text-[#B68A52]">Included in rate</span>
               </div>
               <div className="border-t border-[#E8DDC7]/15 pt-2 flex items-baseline justify-between font-serif text-2xl text-[#E8DDC7]">
                 <span>Total Due on Arrival</span>
                 <div className="text-right">
-                  <div>${booking.total} <span className="text-xs font-sans text-[#B68A52]">USD</span></div>
-                  <div className="text-[11px] font-sans text-[#E8DDC7]/60">
-                    approx. KSh {booking.totalKsh.toLocaleString()}
+                  <div>
+                    {booking.formattedTotal || (booking.currency === 'KSh' ? `KSh ${booking.total.toLocaleString()}` : `$${booking.total} USD`)}
                   </div>
+                  {booking.residency === 'resident' ? (
+                    <div className="text-[11px] font-sans text-[#E8DDC7]/60">
+                      Kenya Shillings (KSh)
+                    </div>
+                  ) : (
+                    <div className="text-[11px] font-sans text-[#E8DDC7]/60">
+                      US Dollars (USD)
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
