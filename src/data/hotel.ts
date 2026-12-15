@@ -58,8 +58,8 @@ export const HOTEL_INFO = {
       tagline: "Crystal waters amidst acacia gardens",
       description:
         "An expansive, sparkling outdoor pool set within manicured tropical landscaping. Ideal for a refreshing dip after a dusty safari drive or a long road trip between Nairobi and Mombasa.",
-      image: "/images/pool-main.jpg",
-      secondaryImage: "/images/pool-aerial.jpg",
+      image: "/images/property/swimming-pool.webp",
+      secondaryImage: "/images/property/poolside-gazebo.webp",
       highlights: [
         "Full-depth swimming basin with sun deck loungers",
         "Parasol shade and poolside refreshments",
@@ -73,8 +73,8 @@ export const HOTEL_INFO = {
       tagline: "Farm-fresh local Kenyan & continental dining",
       description:
         "Indulge in hearty culinary creations crafted by experienced Kenyan chefs. Enjoy grilled nyama choma, authentic Swahili specialties, wholesome garden breakfasts, and refreshing beverages.",
-      image: "/images/restaurant-dining.jpg",
-      secondaryImage: "/images/terrace-veranda.jpg",
+      image: "/images/property/dining-room.webp",
+      secondaryImage: "/images/property/lounge-interior.webp",
       highlights: [
         "Full English and hearty Kenyan breakfast",
         "A la carte lunch and dinner selections",

@@ -39,7 +39,7 @@ export const DiningPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 h-[360px] sm:h-[460px] relative border border-[#E8DDC7]/20 overflow-hidden shadow-2xl">
             <NextImage
-              src="/images/restaurant-dining.jpg"
+              src="/images/property/dining-room.webp"
               alt="Tsavo Inn Restaurant & Dining Room"
               fill
               className="object-cover"
@@ -93,12 +93,29 @@ export const DiningPage: React.FC = () => {
           </div>
           <div className="lg:col-span-7 h-[360px] sm:h-[460px] relative border border-[#E8DDC7]/20 overflow-hidden shadow-2xl lg:order-2 order-1">
             <NextImage
-              src="/images/terrace-veranda.jpg"
+              src="/images/property/garden-gazebo.webp"
               alt="Tsavo Inn Garden Veranda and Terrace"
               fill
               className="object-cover"
             />
           </div>
+        </div>
+
+        {/* Lounge and bar photography */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {[
+            { src: '/images/property/lounge-seating.webp', title: 'The Lounge', alt: 'Woven pendant lights and rattan lounge seating' },
+            { src: '/images/property/bar-counter.webp', title: 'Bar & Refreshments', alt: 'Timber bar counter and lounge tables at Tsavo Inn' },
+          ].map((photo) => (
+            <figure key={photo.src} className="relative border border-[#E8DDC7]/20 shadow-xl overflow-hidden">
+              <div className="relative aspect-[3/2]">
+                <NextImage src={photo.src} alt={photo.alt} fill className="object-cover" />
+              </div>
+              <figcaption className="bg-[#18251e] px-5 py-4 font-serif text-xl text-[#E8DDC7]">
+                {photo.title}
+              </figcaption>
+            </figure>
+          ))}
         </div>
 
         {/* Menu Highlights Grid */}

@@ -63,7 +63,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative h-[360px] sm:h-[460px] border border-[#E8DDC7]/20 overflow-hidden shadow-2xl group">
               <NextImage
-                src="/images/pool-main.jpg"
+                src="/images/property/pool-garden-view.webp"
                 alt="Tsavo Inn Pool & Garden Grounds"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"

@@ -60,15 +60,15 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative h-[380px] sm:h-[480px] border border-[#E8DDC7]/20 overflow-hidden shadow-2xl">
               <NextImage
-                src="/images/reception-property.jpg"
-                alt="Tsavo Inn Hotel Frontage and Grounds"
+                src="/images/property/heritage-sign.webp"
+                alt="Historic Tsavo Inn sign beside the entrance walkway"
                 fill
                 className="object-cover"
               />
             </div>
             <div className="absolute -bottom-6 -right-6 hidden sm:block w-48 h-36 border-2 border-[#18251e] overflow-hidden shadow-2xl z-10">
               <NextImage
-                src="/images/gardens-driveway.jpg"
+                src="/images/property/shaded-garden-path.webp"
                 alt="Tsavo Inn Garden Walkways"
                 fill
                 className="object-cover"
