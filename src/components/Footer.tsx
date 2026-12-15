@@ -132,7 +132,7 @@ export const Footer: React.FC = () => {
                   <Link href={`/rooms/${room.slug}`} className="hover:text-[#B68A52] transition-colors block">
                     <span className="font-medium text-[#E8DDC7]">{room.name}</span>
                     <span className="block text-[11px] text-[#E8DDC7]/50">
-                      From {getRoomPrice(room.rateCategory).formatted} / night
+                      From {getRoomPrice(room.rateCategory, 'bb').formatted} / night · Bed & Breakfast included
                     </span>
                   </Link>
                 </li>

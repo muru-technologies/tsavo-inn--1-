@@ -51,9 +51,7 @@ export const BookingPage: React.FC = () => {
     if (paramCheckIn) setCheckIn(paramCheckIn);
     if (paramCheckOut) setCheckOut(paramCheckOut);
     if (paramGuests) setGuests(paramGuests);
-    if (paramPlan && (paramPlan === 'bb' || paramPlan === 'hb' || paramPlan === 'fb')) {
-      setBoardPlan(paramPlan);
-    }
+    setBoardPlan(paramPlan === 'hb' || paramPlan === 'fb' ? paramPlan : 'bb');
   }, [paramRoomId, paramCheckIn, paramCheckOut, paramGuests, paramPlan]);
 
   const handleGuestSubmit = (details: GuestDetails) => {
@@ -176,11 +174,11 @@ export const BookingPage: React.FC = () => {
               {/* Room Cards Choice */}
               <div className="space-y-3">
                 <label className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/80 block">
-                  Select Sanctuary Room:
+                  Select Room — Bed & Breakfast included:
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {ROOMS.map((r) => {
-                    const rPrice = getRoomPrice(r.rateCategory, boardPlan);
+                    const rPrice = getRoomPrice(r.rateCategory, 'bb');
                     return (
                       <div
                         key={r.id}
@@ -220,7 +218,7 @@ export const BookingPage: React.FC = () => {
               <div className="space-y-2">
                 <label className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/80 block flex items-center gap-1.5">
                   <Utensils className="w-3.5 h-3.5 text-[#B68A52]" />
-                  <span>Choose Meal Plan:</span>
+                  <span>Meal Plan — Breakfast included:</span>
                 </label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['bb', 'hb', 'fb'] as const).map((planKey) => {
@@ -238,7 +236,7 @@ export const BookingPage: React.FC = () => {
                         }`}
                       >
                         <span className="block text-[11px] font-sans uppercase">
-                          {planKey === 'bb' ? 'Bed & B/Fast' : planKey === 'hb' ? 'Half Board' : 'Full Board'}
+                          {planKey === 'bb' ? 'Bed & Breakfast' : planKey === 'hb' ? 'Half Board Upgrade' : 'Full Board Upgrade'}
                         </span>
                         <span className="block text-[10px] opacity-90 mt-0.5 font-mono">
                           {planPrice.formatted}

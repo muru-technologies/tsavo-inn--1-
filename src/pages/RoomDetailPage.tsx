@@ -23,6 +23,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
 
   const { isResident, getRoomPrice, boardPlan, setBoardPlan } = useCurrency();
   const currentPrice = getRoomPrice(room.rateCategory, boardPlan);
+  useEffect(() => { setBoardPlan('bb'); }, [room.id]);
   const otherRooms = ROOMS.filter((r) => r.id !== room.id);
 
   return (
@@ -160,7 +161,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
                     {isResident ? 'KENYAN RESIDENT TARIFF' : 'NON-RESIDENT TARIFF'}
                   </span>
                   <span className="text-xs text-[#E8DDC7]/60">
-                    Official Published Rate
+                    All room rates include Bed & Breakfast
                   </span>
                 </div>
                 <CurrencyToggle compact />
@@ -170,7 +171,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
               <div>
                 <label className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#E8DDC7]/70 block mb-2 flex items-center gap-1.5">
                   <Utensils className="w-3.5 h-3.5 text-[#B68A52]" />
-                  <span>Select Board Plan:</span>
+                  <span>Meal Plan (breakfast included):</span>
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
                   {(['bb', 'hb', 'fb'] as const).map((planKey) => {
@@ -188,7 +189,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
                         }`}
                       >
                         <span className="block text-[11px] font-sans uppercase font-medium">
-                          {planKey === 'bb' ? 'Bed & B/Fast' : planKey === 'hb' ? 'Half Board' : 'Full Board'}
+                          {planKey === 'bb' ? 'Bed & Breakfast' : planKey === 'hb' ? 'Half Board Upgrade' : 'Full Board Upgrade'}
                         </span>
                         <span className="block text-[10px] opacity-90 mt-0.5">
                           {planPrice.formatted}
@@ -203,7 +204,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
               <div className="pt-2 border-t border-[#E8DDC7]/10 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] font-sans uppercase tracking-[0.25em] text-[#E8DDC7]/60 block">
-                    {currentPrice.planName}
+                    {currentPrice.planName} · Breakfast included
                   </span>
                   <span className="font-serif text-3xl sm:text-4xl text-[#E8DDC7] font-semibold">
                     {currentPrice.formatted}

@@ -102,7 +102,7 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
             Meal Plan: {planInfo.name}
           </span>
           <span className="text-[#E8DDC7]/70 text-[11px] block">
-            {planInfo.subtitle}
+            {planInfo.subtitle} — breakfast is included in your rate.
           </span>
         </div>
       </div>
@@ -167,7 +167,7 @@ export const BookingSummary: React.FC<BookingSummaryProps> = ({
           <span className="text-[#B68A52]">Included in rate</span>
         </div>
         <div className="flex justify-between text-[#E8DDC7]/75">
-          <span>Meal Plan</span>
+          <span>Meal Plan (breakfast included)</span>
           <span className="text-[#B68A52]">{planInfo.name}</span>
         </div>
 
