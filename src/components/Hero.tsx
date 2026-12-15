@@ -1,32 +1,83 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Compass, ShieldCheck, Pause, Play } from 'lucide-react';
 import { Link } from '../lib/router';
 import { HOTEL_INFO } from '../data/hotel';
 
 export const Hero: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [allowMotion, setAllowMotion] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => {
+      setAllowMotion(!preference.matches);
+      if (preference.matches) {
+        setPlaying(false);
+        setHasPlayed(false);
+      }
+    };
+    syncPreference();
+    preference.addEventListener('change', syncPreference);
+    return () => preference.removeEventListener('change', syncPreference);
+  }, []);
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  };
+
   return (
     <section className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden bg-[#101914] text-[#E8DDC7]">
-      {/* Background Image Container with Cinematic Zoom */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <motion.div
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full h-full"
-        >
-          <img
-            src="/images/hero-aerial.jpg"
-            alt="Tsavo Inn Aerial Property View"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center filter brightness-[0.62] contrast-[1.08]"
+      {/* Homepage-only background video with an image fallback */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <img
+          src="/images/hero-aerial.jpg"
+          alt=""
+          fetchPriority="high"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.62] contrast-[1.08]"
+        />
+        {allowMotion && !failed && (
+          <video
+            ref={videoRef}
+            src="/videos/homepage-hero.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            onPlaying={() => { setPlaying(true); setHasPlayed(true); }}
+            onPause={() => setPlaying(false)}
+            onError={() => { setFailed(true); setPlaying(false); setHasPlayed(false); }}
+            className={`absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.62] contrast-[1.08] transition-opacity duration-500 ${hasPlayed ? 'opacity-100' : 'opacity-0'}`}
           />
-        </motion.div>
+        )}
 
         {/* Sophisticated Dark Gradient & Vignette Overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#101914] via-[#101914]/40 to-[#101914]/70" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(16,25,20,0.8)_100%)]" />
       </div>
+
+      {allowMotion && !failed && (
+        <button
+          type="button"
+          onClick={toggleVideo}
+          aria-label={playing ? 'Pause background video' : 'Play background video'}
+          title={playing ? 'Pause background video' : 'Play background video'}
+          className="absolute z-20 bottom-5 right-5 sm:bottom-8 sm:right-8 w-10 h-10 flex items-center justify-center border border-[#E8DDC7]/40 bg-[#101914]/70 text-[#E8DDC7] hover:bg-[#18251e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B68A52]"
+        >
+          {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+        </button>
+      )}
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-16 flex flex-col items-center">
