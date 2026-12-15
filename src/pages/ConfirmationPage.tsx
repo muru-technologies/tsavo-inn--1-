@@ -229,7 +229,7 @@ export const ConfirmationPage: React.FC = () => {
                 <span>{booking.formattedTotal || `${booking.currency} ${booking.total.toLocaleString()}`}</span>
               </div>
               <div className="flex justify-between text-[#E8DDC7]/75">
-                <span>Meal Plan</span>
+                <span>Meal Plan (breakfast included)</span>
                 <span className="text-[#B68A52]">{booking.boardPlanName || 'Bed & Breakfast'}</span>
               </div>
               <div className="flex justify-between text-[#E8DDC7]/75">

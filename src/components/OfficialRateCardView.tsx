@@ -27,6 +27,7 @@ export const OfficialRateCardView: React.FC = () => {
               ? 'Published rates for Kenyan Residents in Kenya Shillings (KSh) with meal plans & advance discounts.'
               : 'Published rates for Non-Residents in US Dollars (USD $) with comprehensive meal plans.'}
           </p>
+          <p className="font-sans text-xs text-[#E8DDC7] mt-2">All standard room rates include Bed &amp; Breakfast. Half Board and Full Board are optional meal-plan upgrades.</p>
         </div>
 
         {/* Residency Switcher */}
@@ -92,9 +93,9 @@ export const OfficialRateCardView: React.FC = () => {
               <thead>
                 <tr className="bg-[#101914] border-b border-[#E8DDC7]/20 text-[#B68A52] uppercase tracking-wider text-[11px]">
                   <th className="p-3.5 font-semibold">Room Category</th>
-                  <th className="p-3.5 font-semibold">Bed & Breakfast</th>
-                  <th className="p-3.5 font-semibold">Half Board</th>
-                  <th className="p-3.5 font-semibold">Full Board</th>
+                  <th className="p-3.5 font-semibold">Bed & Breakfast (standard)</th>
+                  <th className="p-3.5 font-semibold">Half Board Upgrade</th>
+                  <th className="p-3.5 font-semibold">Full Board Upgrade</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8DDC7]/10 text-[#E8DDC7]/90">
@@ -134,9 +135,9 @@ export const OfficialRateCardView: React.FC = () => {
               <thead>
                 <tr className="bg-[#101914] border-b border-[#E8DDC7]/20 text-[#B68A52] uppercase tracking-wider text-[11px]">
                   <th className="p-3.5 font-semibold">Room Category</th>
-                  <th className="p-3.5 font-semibold">Bed & Breakfast</th>
-                  <th className="p-3.5 font-semibold">Half Board</th>
-                  <th className="p-3.5 font-semibold">Full Board</th>
+                  <th className="p-3.5 font-semibold">Bed & Breakfast (standard)</th>
+                  <th className="p-3.5 font-semibold">Half Board Upgrade</th>
+                  <th className="p-3.5 font-semibold">Full Board Upgrade</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E8DDC7]/10 text-[#E8DDC7]/90">
@@ -175,13 +176,13 @@ export const OfficialRateCardView: React.FC = () => {
         <div className="flex items-center gap-2 mb-3">
           <Utensils className="w-4 h-4 text-[#B68A52]" />
           <h4 className="font-serif text-lg text-[#E8DDC7] font-light">
-            Individual Restaurant Meal Tariffs (KSh)
+            Separate Restaurant Meal Tariffs (KSh)
           </h4>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-[#101914] p-3 border border-[#E8DDC7]/10">
             <span className="text-[10px] uppercase tracking-wider text-[#E8DDC7]/60 block">
-              Breakfast
+              Breakfast (separate restaurant order)
             </span>
             <span className="font-serif text-lg text-[#E8DDC7] font-medium">
               {OFFICIAL_MEAL_RATES.breakfast.priceFormatted}

@@ -60,8 +60,8 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({
 
   const selectedRoomObj = ROOMS.find((r) => r.id === roomId) || ROOMS[0];
   const nights = calculateNights(checkIn, checkOut);
-  const { isResident, getRoomPrice } = useCurrency();
-  const selectedRoomPrice = getRoomPrice(selectedRoomObj.rateCategory);
+  const { isResident, getRoomPrice, boardPlan } = useCurrency();
+  const selectedRoomPrice = getRoomPrice(selectedRoomObj.rateCategory, boardPlan);
 
   const handleCheck = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -92,6 +92,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({
         checkIn,
         checkOut,
         guests: guests.toString(),
+        boardPlan,
       });
       router.push(`/booking?${params.toString()}`);
     }
@@ -130,10 +131,10 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({
             className="w-full bg-[#101914] border border-[#E8DDC7]/25 text-[#E8DDC7] px-3.5 py-3 text-xs font-sans focus:outline-none focus:border-[#B68A52] transition-colors"
           >
             {ROOMS.map((r) => {
-              const rPrice = getRoomPrice(r.rateCategory);
+              const rPrice = getRoomPrice(r.rateCategory, boardPlan);
               return (
                 <option key={r.id} value={r.id}>
-                  {r.name} — {rPrice.formatted} (Max {r.maxGuests} Guests)
+                  {r.name} — {rPrice.formatted} / night ({rPrice.planName}, breakfast included; max {r.maxGuests} guests)
                 </option>
               );
             })}

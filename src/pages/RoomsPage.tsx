@@ -33,7 +33,7 @@ export const RoomsPage: React.FC = () => {
           <div className="pt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs font-sans text-[#E8DDC7]/80">
             <div className="flex items-center gap-2">
               <Coffee className="w-4 h-4 text-[#B68A52]" />
-              <span>Complimentary Breakfast Daily</span>
+              <span>All Room Rates Include Bed & Breakfast</span>
             </div>
             <div className="flex items-center gap-2">
               <Wifi className="w-4 h-4 text-[#B68A52]" />

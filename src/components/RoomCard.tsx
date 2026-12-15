@@ -12,7 +12,7 @@ interface RoomCardProps {
 
 export const RoomCard: React.FC<RoomCardProps> = ({ room, featuredLayout = false }) => {
   const { isResident, getRoomPrice } = useCurrency();
-  const priceInfo = getRoomPrice(room.rateCategory);
+  const priceInfo = getRoomPrice(room.rateCategory, 'bb');
 
   return (
     <article
@@ -42,6 +42,7 @@ export const RoomCard: React.FC<RoomCardProps> = ({ room, featuredLayout = false
             {priceInfo.formatted}
             <span className="text-[10px] font-sans text-[#E8DDC7]/60 ml-1 font-normal">/ night</span>
           </span>
+          <span className="block text-[10px] text-[#E8DDC7] mt-1">Bed &amp; Breakfast included</span>
         </div>
 
         {/* View / Tag */}
