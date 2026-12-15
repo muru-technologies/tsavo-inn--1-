@@ -51,13 +51,13 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
           {/* Left Column: Interactive Gallery & Narrative */}
           <div className="lg:col-span-7 space-y-8">
             {/* Gallery with thumbnails, prev/next, and lightbox */}
-            <RoomGallery images={room.images} roomName={room.name} />
+            <RoomGallery key={room.id} images={room.images} roomName={room.name} />
 
             {/* Room Title, Tagline & Overview */}
             <div className="space-y-4 pt-4">
               <div className="flex items-center gap-2">
                 <span className="inline-block px-3 py-1 bg-[#18251e] border border-[#B68A52]/40 text-[#B68A52] text-[10px] font-sans uppercase tracking-[0.25em]">
-                  SANCTUARY SUITE
+                  GUEST ROOM
                 </span>
                 <span className="text-xs font-sans text-[#E8DDC7]/60">
                   Mtito Andei, Kenya
@@ -105,7 +105,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
                   <span>Size</span>
                 </span>
                 <span className="text-[#E8DDC7] font-medium block">
-                  {room.size || '38 m²'}
+                  {room.size || 'Ask hotel'}
                 </span>
               </div>
 
@@ -259,7 +259,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ roomId: propRoom
               href="/rooms"
               className="text-xs font-sans uppercase tracking-[0.2em] text-[#B68A52] hover:text-[#E8DDC7] transition-colors"
             >
-              View All 4 Rooms →
+              View All Rooms →
             </Link>
           </div>
 

@@ -16,7 +16,8 @@ export const BookingPage: React.FC = () => {
   const searchParams = useSearchParams();
 
   // Parse initial query params
-  const paramRoomId = searchParams.get('roomId') || ROOMS[0].id;
+  const requestedRoomId = searchParams.get('roomId');
+  const paramRoomId = (requestedRoomId && getRoomById(requestedRoomId)?.id) || ROOMS[0].id;
   const paramCheckIn = searchParams.get('checkIn');
   const paramCheckOut = searchParams.get('checkOut');
   const paramGuests = parseInt(searchParams.get('guests') || '2', 10);
@@ -309,15 +310,20 @@ export const BookingPage: React.FC = () => {
                 </select>
               </div>
 
+              {guests > room.maxGuests && (
+                <p role="alert" className="text-xs text-[#E8DDC7]">Please choose a room suitable for {guests} guests, or contact the hotel for multiple rooms.</p>
+              )}
+
               {/* Next Step Button */}
               <div className="pt-4">
                 <button
                   id="step1-continue-btn"
+                  disabled={guests > room.maxGuests}
                   onClick={() => {
                     setStep(2);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="w-full py-4 bg-[#E8DDC7] hover:bg-[#B68A52] text-[#101914] hover:text-white font-sans text-xs uppercase tracking-[0.3em] font-semibold transition-all duration-300 border border-[#E8DDC7] shadow-xl cursor-pointer"
+                  className="w-full py-4 bg-[#E8DDC7] hover:bg-[#B68A52] text-[#101914] hover:text-white font-sans text-xs uppercase tracking-[0.3em] font-semibold transition-all duration-300 border border-[#E8DDC7] shadow-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   CONTINUE TO GUEST DETAILS
                 </button>

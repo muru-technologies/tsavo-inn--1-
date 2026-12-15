@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, Mail, MapPin, Calendar, Clock, Compass } from 'lucide-react';
 import { Link } from '../lib/router';
 import { HOTEL_INFO } from '../data/hotel';
+import { ROOMS } from '../data/rooms';
 import { NextImage } from './NextImage';
 import { useCurrency } from '../context/CurrencyContext';
 
@@ -89,7 +90,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs font-sans uppercase tracking-[0.15em] text-[#E8DDC7]/70">
               <li>
                 <Link href="/rooms" className="hover:text-[#B68A52] transition-colors">
-                  Rooms & Suites
+                  Rooms
                 </Link>
               </li>
               <li>
@@ -126,50 +127,16 @@ export const Footer: React.FC = () => {
               SANCTUARY ROOMS
             </h4>
             <ul className="space-y-2.5 text-xs font-sans text-[#E8DDC7]/70">
-              <li>
-                <Link
-                  href="/rooms/deluxe-family-rooms"
-                  className="hover:text-[#B68A52] transition-colors block"
-                >
-                  <span className="font-medium text-[#E8DDC7]">Deluxe Family Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">
-                    From {getRoomPrice('triple').formatted} / night
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/rooms/exclusive-deluxe-rooms"
-                  className="hover:text-[#B68A52] transition-colors block"
-                >
-                  <span className="font-medium text-[#E8DDC7]">Exclusive Deluxe Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">
-                    From {getRoomPrice('double').formatted} / night
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/rooms/double-suite-rooms"
-                  className="hover:text-[#B68A52] transition-colors block"
-                >
-                  <span className="font-medium text-[#E8DDC7]">Double Suite Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">
-                    From {getRoomPrice('double').formatted} / night
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/rooms/signature-suites-rooms"
-                  className="hover:text-[#B68A52] transition-colors block"
-                >
-                  <span className="font-medium text-[#E8DDC7]">Signature Suite Room</span>
-                  <span className="block text-[11px] text-[#E8DDC7]/50">
-                    From {getRoomPrice('single').formatted} / night
-                  </span>
-                </Link>
-              </li>
+              {ROOMS.map((room) => (
+                <li key={room.id}>
+                  <Link href={`/rooms/${room.slug}`} className="hover:text-[#B68A52] transition-colors block">
+                    <span className="font-medium text-[#E8DDC7]">{room.name}</span>
+                    <span className="block text-[11px] text-[#E8DDC7]/50">
+                      From {getRoomPrice(room.rateCategory).formatted} / night
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

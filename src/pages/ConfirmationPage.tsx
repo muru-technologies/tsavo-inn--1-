@@ -144,7 +144,7 @@ export const ConfirmationPage: React.FC = () => {
                 {booking.roomName}
               </h3>
               <p className="text-[#E8DDC7]/70">
-                Sanctuary suite with cooling ceiling fan, en-suite hot shower, garden veranda access, high-speed Wi-Fi, and daily housekeeping.
+                Guest room with cooling ceiling fan, en-suite hot shower, garden veranda access, high-speed Wi-Fi, and daily housekeeping.
               </p>
             </div>
           </div>

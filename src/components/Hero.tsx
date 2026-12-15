@@ -40,7 +40,7 @@ export const Hero: React.FC = () => {
       {/* Homepage-only background video with an image fallback */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <img
-          src="/images/hero-aerial.jpg"
+          src="/images/property/heritage-sign.webp"
           alt=""
           fetchPriority="high"
           referrerPolicy="no-referrer"
