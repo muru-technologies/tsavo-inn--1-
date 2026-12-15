@@ -1,5 +1,6 @@
 import { Room, DiningHighlight, WildExperience, GatheringSpace, GalleryPhoto, JourneyChapter } from '../types';
 import { IMAGES } from './imagery';
+import { ROOMS } from './rooms';
 
 export const JOURNEY_CHAPTERS: JourneyChapter[] = [
   {
@@ -81,86 +82,21 @@ export const JOURNEY_CHAPTERS: JourneyChapter[] = [
   },
 ];
 
-export const ROOMS_DATA: Room[] = [
-  {
-    id: 'deluxe-room',
-    number: '01 / 03',
-    name: 'DELUXE ROOM',
-    subtitle: 'Quiet mornings & effortless comfort',
-    description: 'Designed for quiet mornings, deep rest and effortless comfort. High-thread linens, hand-crafted local timber furnishings, and generous private veranda looking toward the indigenous garden canopy.',
-    occupancy: 'Up to 2 Adults',
-    bedType: 'King-size Bed or Twin Configuration',
-    size: '[REAL ROOM INFORMATION]',
-    view: 'Garden & Acacia Canopy',
-    amenities: [
-      'Private shaded veranda with lounge chairs',
-      'Artisanal rain shower & botanical bath amenities',
-      'Cooling ceiling fan',
-      'Locally sourced Kenyan tea & coffee station',
-      'Bespoke writing desk with safari field guides',
-      'High-speed wireless connectivity',
-    ],
-    image: IMAGES.rooms.deluxe,
-    gallery: [
-      IMAGES.rooms.deluxe,
-      IMAGES.rooms.veranda,
-      IMAGES.rooms.bathroom,
-    ],
-    priceNote: '[REAL ROOM INFORMATION]',
-  },
-  {
-    id: 'safari-suite',
-    number: '02 / 03',
-    name: 'SAFARI SUITE',
-    subtitle: 'Expansive living & horizon perspectives',
-    description: 'An expansive sanctuary with a dedicated lounge area, floor-to-ceiling glass apertures opening onto private timber decking, and soothing earthen tones that mirror the surrounding Tsavo landscape.',
-    occupancy: 'Up to 3 Guests (Family option available)',
-    bedType: 'Handcrafted Emperor Bed',
-    size: '[REAL ROOM INFORMATION]',
-    view: 'Savanna & Distant Chyulu Hills',
-    amenities: [
-      'Generous open-concept living lounge',
-      'Double vanity stone basin & freestanding deep soak tub',
-      'Outdoor daybed on elevated timber deck',
-      'Curated minibar with chilled refreshments',
-      'Personalized in-suite check-in on arrival',
-      'Nightly turn-down service with artisanal herbal infusion',
-    ],
-    image: IMAGES.rooms.suite,
-    gallery: [
-      IMAGES.rooms.suite,
-      IMAGES.rooms.veranda,
-      IMAGES.rooms.deluxe,
-    ],
-    priceNote: '[REAL ROOM INFORMATION]',
-  },
-  {
-    id: 'garden-cottage',
-    number: '03 / 03',
-    name: 'GARDEN COTTAGE',
-    subtitle: 'Secluded intimacy among ancient flora',
-    description: 'Tucked into secluded corners of the property grounds, these standalone retreats offer total privacy for long-distance travelers and safari enthusiasts seeking undisturbed serenity.',
-    occupancy: '2 Adults · Private retreat',
-    bedType: 'King-size Four-Poster Bed with draped canopy',
-    size: '[REAL ROOM INFORMATION]',
-    view: 'Private Courtyard & Bird Sanctuary Garden',
-    amenities: [
-      'Detached private cottage architecture',
-      'Private walled courtyard with outdoor stone shower',
-      'Custom sisal rugs & Swahili brass lantern lighting',
-      'Dedicated luggage wardrobe for extended safari expeditions',
-      'Organic cotton bathrobes & slippers',
-      'Direct pathway access to the pool pavilion',
-    ],
-    image: IMAGES.rooms.cottage,
-    gallery: [
-      IMAGES.rooms.cottage,
-      IMAGES.rooms.veranda,
-      IMAGES.rooms.suite,
-    ],
-    priceNote: '[REAL ROOM INFORMATION]',
-  },
-];
+export const ROOMS_DATA: Room[] = ROOMS.map((room, index) => ({
+  id: room.id,
+  number: `${String(index + 1).padStart(2, '0')} / 04`,
+  name: room.name,
+  subtitle: room.tagline,
+  description: room.description,
+  occupancy: `Up to ${room.guests} guest${room.guests === 1 ? '' : 's'}`,
+  bedType: room.bedType,
+  size: room.size || 'Contact hotel',
+  view: room.view,
+  amenities: room.amenities,
+  image: room.images[0],
+  gallery: room.images,
+  priceNote: room.priceKshFormatted,
+}));
 
 export const DINING_HIGHLIGHTS: DiningHighlight[] = [
   {
@@ -198,7 +134,7 @@ export const WILD_EXPERIENCES: WildExperience[] = [
     title: 'Tsavo West National Park',
     subtitle: 'Volcanic cones, springs & red elephants',
     duration: 'Full or Half Day Expedition',
-    description: 'Directly accessible from Mtito Andei Gate. Explore dramatic volcanic terrain, the legendary red-dusted Tsavo elephants, leopards resting in acacia branches, and panoramic views of the Chyulu Hills.',
+    description: 'Directly accessible from Mtito Andei Gate. Explore dramatic volcanic terrain, the legendary red-dusted Tsavo elephants, leopards resting in tree branches, and panoramic views of the Chyulu Hills.',
     highlights: ['Rhino Sanctuary', 'Chaimu Crater', 'Roaring Rocks lookout'],
     image: IMAGES.wild.landscape,
   },
@@ -233,8 +169,8 @@ export const WILD_EXPERIENCES: WildExperience[] = [
 
 export const GATHERING_SPACES: GatheringSpace[] = [
   {
-    id: 'acacia-hall',
-    name: 'The Acacia Boardroom & Hall',
+    id: 'conference-hall',
+    name: 'Conference Hall',
     capacity: '[REAL ROOM INFORMATION]',
     setting: 'Air-conditioned conference space with natural daylight and courtyard garden view',
     description: 'Tailored for strategic executive retreats, regional conferences, and board sessions. Equipped with modern audio-visual technology while honoring natural acoustic wood finishes.',
@@ -265,19 +201,19 @@ export const GATHERING_SPACES: GatheringSpace[] = [
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'g1',
-    title: 'Tsavo Savanna Horizon',
-    category: 'Wilderness',
+    title: 'Tsavo Inn Entrance',
+    category: 'Lodge',
     aspect: 'wide',
     src: IMAGES.heroLandscape,
-    caption: 'Golden light falling across the vast acacia plains near Mtito Andei.',
+    caption: 'The historic hotel entrance and garden plantings.',
   },
   {
     id: 'g2',
-    title: 'Minimalist Suite Sanctuary',
+    title: 'Double Room',
     category: 'Lodge',
     aspect: 'landscape',
     src: IMAGES.roomSuite,
-    caption: 'Natural textures and understated luxury crafted for true rejuvenation.',
+    caption: 'A king-size bed with a mosquito net.',
   },
   {
     id: 'g3',
@@ -285,15 +221,15 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     category: 'Dining',
     aspect: 'landscape',
     src: IMAGES.diningTable,
-    caption: 'Thoughtful seasonal plates and warm lantern light as night descends.',
+    caption: 'A table prepared for diners in the restaurant.',
   },
   {
     id: 'g4',
-    title: 'The Slate Lap Pool',
+    title: 'Outdoor Swimming Pool',
     category: 'Sanctuary',
     aspect: 'wide',
     src: IMAGES.poolTwilight,
-    caption: 'Calm water mirroring the fiery hues of the Tsavo sunset.',
+    caption: 'Pool surrounded by lush gardens.',
   },
   {
     id: 'g5',
@@ -305,19 +241,19 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g6',
-    title: 'Dawn Tea on the Deck',
+    title: 'Breakfast Station',
     category: 'Dining',
     aspect: 'portrait',
     src: IMAGES.dining.breakfast,
-    caption: 'Savoring single-estate Kenyan tea as the morning birds stir.',
+    caption: 'Breakfast cereals and refreshments.',
   },
   {
     id: 'g7',
-    title: 'The Garden Pathway',
+    title: 'The Garden Pavilion',
     category: 'Lodge',
     aspect: 'portrait',
-    src: IMAGES.rooms.cottage,
-    caption: 'Quiet pathways winding between indigenous thorn trees and native succulents.',
+    src: IMAGES.gathering.pavilion,
+    caption: 'Garden seating surrounded by plants.',
   },
   {
     id: 'g8',

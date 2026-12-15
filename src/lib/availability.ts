@@ -1,4 +1,4 @@
-import { Room, ROOMS } from '../data/rooms';
+import { Room, ROOMS, getRoomById } from '../data/rooms';
 
 export interface AvailabilityRequest {
   roomId?: string;
@@ -79,7 +79,7 @@ export async function checkRoomAvailability(
         const reqOut = new Date(req.checkOut).getTime();
 
         for (const b of bookings) {
-          if (b.roomId === req.roomId && b.status === 'confirmed') {
+          if ((b.roomId === req.roomId || (getRoomById(b.roomId) && getRoomById(b.roomId)?.id === getRoomById(req.roomId)?.id)) && b.status === 'confirmed') {
             const bIn = new Date(b.checkIn).getTime();
             const bOut = new Date(b.checkOut).getTime();
             // Overlapping dates
@@ -95,11 +95,11 @@ export async function checkRoomAvailability(
     }
   }
 
-  const room = ROOMS.find((r) => r.id === req.roomId);
+  const room = req.roomId ? getRoomById(req.roomId) : undefined;
 
   if (isRoomBlocked) {
     const alternativeRooms = ROOMS.filter(
-      (r) => r.id !== req.roomId && r.maxGuests >= req.guests
+      (r) => r.id !== room?.id && r.maxGuests >= req.guests
     );
     return {
       available: false,

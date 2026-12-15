@@ -64,7 +64,7 @@ export const RoomCard: React.FC<RoomCardProps> = ({ room, featuredLayout = false
             <div className="h-3 w-[1px] bg-[#E8DDC7]/20" />
             <div className="flex items-center gap-1.5">
               <BedDouble className="w-3.5 h-3.5 text-[#B68A52]" />
-              <span className="truncate">{room.bedType}</span>
+              <span className="min-w-0">{room.bedType}</span>
             </div>
           </div>
 

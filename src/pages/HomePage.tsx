@@ -34,7 +34,7 @@ export const HomePage: React.FC = () => {
             </h2>
 
             <p className="font-sans text-sm text-[#E8DDC7]/80 leading-relaxed font-light">
-              Tsavo Inn is a celebrated landmark in Mtito Andei, Kenya. Strategically situated at the midpoint between Nairobi and Mombasa, we offer travelers, safari adventurers, and business executives a peaceful and refreshing haven amidst the acacia woodlands.
+              Tsavo Inn is a celebrated landmark in Mtito Andei, Kenya. Strategically situated at the midpoint between Nairobi and Mombasa, we offer travelers, safari adventurers, and business executives a peaceful and refreshing haven among the Frenchpan trees.
             </p>
 
             <p className="font-sans text-sm text-[#E8DDC7]/80 leading-relaxed font-light">
@@ -54,7 +54,7 @@ export const HomePage: React.FC = () => {
                 href="/rooms"
                 className="inline-flex items-center gap-2.5 text-xs font-sans uppercase tracking-[0.25em] text-[#E8DDC7] hover:text-[#B68A52] transition-colors border-b border-[#E8DDC7]/40 pb-1 font-medium"
               >
-                <span>VIEW ALL 4 ROOM SUITES</span>
+                <span>VIEW ALL ROOMS</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -63,7 +63,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative h-[360px] sm:h-[460px] border border-[#E8DDC7]/20 overflow-hidden shadow-2xl group">
               <NextImage
-                src="/images/property/pool-garden-view.webp"
+                src="/images/bundle/pool-retreat.webp"
                 alt="Tsavo Inn Pool & Garden Grounds"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -84,7 +84,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Real Rooms & Suites Section */}
+      {/* 4. Our Rooms Section */}
       <section id="featured-rooms" className="py-16 sm:py-24 bg-[#142019] border-t border-b border-[#E8DDC7]/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
@@ -93,7 +93,7 @@ export const HomePage: React.FC = () => {
                 SANCTUARY ACCOMMODATIONS
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#E8DDC7] font-light">
-                Real Rooms & Suites
+                Our Rooms
               </h2>
               <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/70 font-light max-w-xl">
                 Every room at Tsavo Inn is equipped with a cooling ceiling fan, en-suite hot shower, private veranda access, high-speed Wi-Fi, and complimentary breakfast.
@@ -206,7 +206,7 @@ export const HomePage: React.FC = () => {
                 Authentic Photography
               </h2>
               <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/70 mt-2 font-light">
-                Explore drone aerials, garden paths, pool terraces, and guest suites.
+                Explore garden paths, pool terraces, restaurant interiors, and guest rooms.
               </p>
             </div>
 

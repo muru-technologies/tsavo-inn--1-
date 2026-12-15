@@ -55,7 +55,7 @@ export const HOTEL_INFO = {
     {
       id: "swimming-pool",
       name: "Refreshing Swimming Pool",
-      tagline: "Crystal waters amidst acacia gardens",
+      tagline: "Crystal waters amidst Frenchpan trees",
       description:
         "An expansive, sparkling outdoor pool set within manicured tropical landscaping. Ideal for a refreshing dip after a dusty safari drive or a long road trip between Nairobi and Mombasa.",
       image: "/images/property/swimming-pool.webp",
@@ -89,7 +89,7 @@ export const HOTEL_INFO = {
       description:
         "A well-equipped conference and meeting space offering quiet professionalism for corporate retreats, government forums, seminars, and strategic workshops in Mtito Andei.",
       image: "/images/conference.jpg",
-      secondaryImage: "/images/hotel-grounds.jpg",
+      secondaryImage: "/images/bundle/heritage-lounge.webp",
       highlights: [
         "Flexible theater, classroom, and U-shape layouts",
         "Modern projection, audio-visual, and high-speed Wi-Fi",
@@ -103,8 +103,8 @@ export const HOTEL_INFO = {
       tagline: "Direct gateway to Tsavo East and Tsavo West",
       description:
         "Located moments from the Mtito Andei Gate of Tsavo West National Park. We coordinate safari departures to Mzima Springs, Shetani Lava, and offer SGR train station transfers.",
-      image: "/images/hero-aerial.jpg",
-      secondaryImage: "/images/hotel-cottages.jpg",
+      image: "/images/property/heritage-sign.webp",
+      secondaryImage: "/images/bundle/room-exterior.webp",
       highlights: [
         "5 minutes from Tsavo West National Park Mtito Andei Gate",
         "SGR train station transfer assistance",

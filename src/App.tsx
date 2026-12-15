@@ -14,6 +14,7 @@ import { DiningPage } from './pages/DiningPage';
 import { ExperiencesPage } from './pages/ExperiencesPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { getRoomById } from './data/rooms';
 
 const RouteDispatcher: React.FC = () => {
   const pathname = usePathname();
@@ -25,10 +26,10 @@ const RouteDispatcher: React.FC = () => {
     if (pathname === '/') {
       document.title = 'Tsavo Inn · Luxury Gateway into Tsavo · Mtito Andei, Kenya';
     } else if (pathname === '/rooms') {
-      document.title = 'Sanctuary Rooms & Suites · Tsavo Inn · Mtito Andei';
+      document.title = 'Rooms · Tsavo Inn · Mtito Andei';
     } else if (pathname.startsWith('/rooms/')) {
       const roomSlug = pathname.replace('/rooms/', '');
-      const formattedSlug = roomSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const formattedSlug = getRoomById(roomSlug)?.name || 'Rooms';
       document.title = `${formattedSlug} · Tsavo Inn · Mtito Andei, Kenya`;
     } else if (pathname === '/booking') {
       document.title = 'Reserve Your Stay · Direct Booking · Tsavo Inn';

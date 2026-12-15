@@ -45,7 +45,7 @@ export const ExperiencesPage: React.FC = () => {
               The Tsavo Inn Gallery
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/70 mt-2">
-              Browse aerial views, garden pathways, restaurant interiors, conference halls, and room categories.
+              Browse actual garden pathways, restaurant interiors, heritage lounges, the conference hall, and guest rooms.
             </p>
           </div>
 

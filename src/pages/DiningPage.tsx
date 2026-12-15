@@ -76,7 +76,7 @@ export const DiningPage: React.FC = () => {
               Garden Veranda & Terrace
             </h2>
             <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/80 leading-relaxed font-light">
-              Dine under open skies and acacia canopies on our garden terrace. Enjoy the gentle bush breeze as you savor tender grilled meats, Swahili spiced curries, and garden salads.
+              Dine under open skies and Frenchpan trees on our garden terrace. Enjoy the gentle bush breeze as you savor tender grilled meats, Swahili spiced curries, and garden salads.
             </p>
             <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/80 leading-relaxed font-light">
               Whether stopping for an energizing lunch between Nairobi and Mombasa or unwinding after a Tsavo West game drive, our veranda is the perfect setting to pause and reflect.
@@ -114,6 +114,21 @@ export const DiningPage: React.FC = () => {
               <figcaption className="bg-[#18251e] px-5 py-4 font-serif text-xl text-[#E8DDC7]">
                 {photo.title}
               </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {[
+            { src: '/images/bundle/restaurant-table.webp', alt: 'Restaurant table prepared for diners', title: 'Restaurant Dining' },
+            { src: '/images/bundle/chef-preparing-food.webp', alt: 'Chef preparing fresh food in the kitchen', title: 'Freshly Prepared Food' },
+            { src: '/images/bundle/fresh-mango.webp', alt: 'Fresh mango served on a plate', title: 'Fresh Fruit' },
+          ].map((photo) => (
+            <figure key={photo.src} className="border border-[#E8DDC7]/20 overflow-hidden">
+              <div className="relative aspect-[3/2]">
+                <NextImage src={photo.src} alt={photo.alt} fill className="object-cover" />
+              </div>
+              <figcaption className="bg-[#18251e] px-4 py-3 font-serif text-lg">{photo.title}</figcaption>
             </figure>
           ))}
         </div>

@@ -68,8 +68,8 @@ export const AboutPage: React.FC = () => {
             </div>
             <div className="absolute -bottom-6 -right-6 hidden sm:block w-48 h-36 border-2 border-[#18251e] overflow-hidden shadow-2xl z-10">
               <NextImage
-                src="/images/property/shaded-garden-path.webp"
-                alt="Tsavo Inn Garden Walkways"
+                src="/images/bundle/heritage-elephant.webp"
+                alt="Heritage elephant sculpture inside Tsavo Inn"
                 fill
                 className="object-cover"
               />

@@ -8,17 +8,11 @@ import { useCurrency } from '../context/CurrencyContext';
 import { ShieldCheck, Coffee, Wifi, Sparkles, FileSpreadsheet } from 'lucide-react';
 
 export const RoomsPage: React.FC = () => {
-  const [filter, setFilter] = useState<'all' | 'family' | 'couple' | 'suite'>('all');
+  const [filter, setFilter] = useState<string>('all');
   const [showRateTable, setShowRateTable] = useState(false);
   const { isResident } = useCurrency();
 
-  const filteredRooms = ROOMS.filter((room) => {
-    if (filter === 'all') return true;
-    if (filter === 'family') return room.guests >= 3 || room.id.includes('family');
-    if (filter === 'couple') return room.guests === 2;
-    if (filter === 'suite') return room.id.includes('suite');
-    return true;
-  });
+  const filteredRooms = ROOMS.filter((room) => filter === 'all' || room.id === filter);
 
   return (
     <div className="bg-[#101914] text-[#E8DDC7] min-h-screen pt-24 sm:pt-28 pb-20">
@@ -29,7 +23,7 @@ export const RoomsPage: React.FC = () => {
             ACCOMMODATIONS IN MTITO ANDEI, KENYA
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl text-[#E8DDC7] font-light">
-            Rooms & Suites
+            Rooms
           </h1>
           <p className="font-sans text-xs sm:text-sm text-[#E8DDC7]/70 max-w-2xl mx-auto font-light leading-relaxed">
             Every room at Tsavo Inn has been conceived as a peaceful retreat from the road and safari trail. Enjoy crisp cotton bedding, cooling ceiling fan, en-suite bathrooms, private verandas, and high-speed Wi-Fi.
@@ -103,16 +97,11 @@ export const RoomsPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-10">
         {/* Category Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#E8DDC7]/15 mb-10">
-          <div className="flex items-center gap-2">
-            {[
-              { id: 'all', label: 'All 4 Rooms' },
-              { id: 'family', label: 'Family & Groups' },
-              { id: 'couple', label: 'Couples & Solo' },
-              { id: 'suite', label: 'Executive Suites' },
-            ].map((tab) => (
+          <div className="flex flex-wrap items-center gap-2">
+            {[{ id: 'all', label: 'All Rooms' }, ...ROOMS.map(room => ({ id: room.id, label: room.name }))].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setFilter(tab.id as any)}
+                onClick={() => setFilter(tab.id)}
                 className={`px-4 py-2 text-xs font-sans uppercase tracking-[0.2em] transition-all cursor-pointer ${
                   filter === tab.id
                     ? 'bg-[#E8DDC7] text-[#101914] font-semibold'

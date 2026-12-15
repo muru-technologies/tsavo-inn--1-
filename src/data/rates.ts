@@ -45,7 +45,7 @@ export const OFFICIAL_RATE_CARD: Record<'single' | 'double' | 'triple', Official
   },
   double: {
     type: 'double',
-    displayName: 'Double Room',
+    displayName: 'Double / Twin Room',
     occupancyDescription: 'Double Occupancy (2 Guests)',
     resident: {
       rackRate: { bb: 7540, hb: 9860, fb: 12180 },
@@ -61,7 +61,7 @@ export const OFFICIAL_RATE_CARD: Record<'single' | 'double' | 'triple', Official
   },
   triple: {
     type: 'triple',
-    displayName: 'Triple / Family Room',
+    displayName: 'Triple Room',
     occupancyDescription: 'Triple Occupancy (3 Guests / Family)',
     resident: {
       rackRate: { bb: 11136, hb: 14616, fb: 18096 },

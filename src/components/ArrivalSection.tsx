@@ -30,7 +30,7 @@ export const ArrivalSection: React.FC = () => {
           “Between Nairobi and Mombasa, where the road meets the wild, there is a place to pause.”
         </blockquote>
         <p className="font-sans text-sm md:text-base text-[#E8DDC7]/70 max-w-2xl leading-relaxed tracking-wide mt-8 font-light pl-6 sm:pl-10">
-          Set at the threshold of Mtito Andei, Tsavo Inn stands as an unhurried sanctuary. Here, the hum of the highway dissolves into the call of equatorial birds, the scent of acacia blossom, and the red horizons of Kenya’s legendary wilderness.
+          Set at the threshold of Mtito Andei, Tsavo Inn stands as an unhurried sanctuary. Here, the hum of the highway dissolves into the call of equatorial birds, the scent of Frenchpan blossoms, and the red horizons of Kenya’s legendary wilderness.
         </p>
       </div>
 
