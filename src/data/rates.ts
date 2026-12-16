@@ -81,10 +81,9 @@ export const OFFICIAL_RATE_CARD: Record<'single' | 'double' | 'triple', Official
  * Official Tsavo Inn Meals Rate in KSh
  */
 export const OFFICIAL_MEAL_RATES = {
-  breakfast: { name: 'Breakfast', priceKsh: 1000, priceFormatted: 'KSh 1,000' },
-  lunch: { name: 'Lunch', priceKsh: 1565, priceFormatted: 'KSh 1,565' },
-  dinner: { name: 'Dinner', priceKsh: 1565, priceFormatted: 'KSh 1,565' },
-  tea: { name: 'Tea', priceKsh: 450, priceFormatted: 'KSh 450' },
+  tea: { name: 'Tea', priceKsh: 500, priceFormatted: 'KSh 500' },
+  lunch: { name: 'Lunch', priceKsh: 1600, priceFormatted: 'KSh 1,600' },
+  breakfast: { name: 'Full Breakfast', priceKsh: 1200, priceFormatted: 'KSh 1,200' },
 };
 
 export const BOARD_PLAN_LABELS: Record<BoardPlan, { name: string; subtitle: string }> = {

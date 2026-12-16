@@ -179,39 +179,17 @@ export const OfficialRateCardView: React.FC = () => {
             Separate Restaurant Meal Tariffs (KSh)
           </h4>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="bg-[#101914] p-3 border border-[#E8DDC7]/10">
-            <span className="text-[10px] uppercase tracking-wider text-[#E8DDC7]/60 block">
-              Breakfast (separate restaurant order)
-            </span>
-            <span className="font-serif text-lg text-[#E8DDC7] font-medium">
-              {OFFICIAL_MEAL_RATES.breakfast.priceFormatted}
-            </span>
-          </div>
-          <div className="bg-[#101914] p-3 border border-[#E8DDC7]/10">
-            <span className="text-[10px] uppercase tracking-wider text-[#E8DDC7]/60 block">
-              Lunch
-            </span>
-            <span className="font-serif text-lg text-[#E8DDC7] font-medium">
-              {OFFICIAL_MEAL_RATES.lunch.priceFormatted}
-            </span>
-          </div>
-          <div className="bg-[#101914] p-3 border border-[#E8DDC7]/10">
-            <span className="text-[10px] uppercase tracking-wider text-[#E8DDC7]/60 block">
-              Dinner
-            </span>
-            <span className="font-serif text-lg text-[#E8DDC7] font-medium">
-              {OFFICIAL_MEAL_RATES.dinner.priceFormatted}
-            </span>
-          </div>
-          <div className="bg-[#101914] p-3 border border-[#E8DDC7]/10">
-            <span className="text-[10px] uppercase tracking-wider text-[#E8DDC7]/60 block">
-              Morning / Afternoon Tea
-            </span>
-            <span className="font-serif text-lg text-[#E8DDC7] font-medium">
-              {OFFICIAL_MEAL_RATES.tea.priceFormatted}
-            </span>
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {Object.values(OFFICIAL_MEAL_RATES).map((meal) => (
+            <div key={meal.name} className="bg-[#101914] p-3 border border-[#E8DDC7]/10">
+              <span className="text-[10px] uppercase tracking-wider text-[#E8DDC7]/60 block">
+                {meal.name}
+              </span>
+              <span className="font-serif text-lg text-[#E8DDC7] font-medium">
+                {meal.priceFormatted}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
