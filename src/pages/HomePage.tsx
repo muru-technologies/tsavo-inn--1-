@@ -63,12 +63,11 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative h-[360px] sm:h-[460px] border border-[#E8DDC7]/20 overflow-hidden shadow-2xl group">
               <NextImage
-                src="/images/bundle/pool-retreat.webp"
+                src="/images/property/swimming-pool.webp"
                 alt="Tsavo Inn Pool & Garden Grounds"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101914]/80 via-transparent to-transparent" />
             </div>
 
             {/* Overlapping Detail Card */}

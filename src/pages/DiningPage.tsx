@@ -68,7 +68,7 @@ export const DiningPage: React.FC = () => {
 
         {/* Story 2: Garden Veranda & Terrace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-4 lg:order-1 order-2">
+          <div className="lg:col-span-12 max-w-3xl space-y-4">
             <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-[#B68A52] block">
               AL FRESCO DINING
             </span>
@@ -90,14 +90,6 @@ export const DiningPage: React.FC = () => {
                 <span>Call to Reserve a Table: {HOTEL_INFO.contact.phoneDisplay}</span>
               </a>
             </div>
-          </div>
-          <div className="lg:col-span-7 h-[360px] sm:h-[460px] relative border border-[#E8DDC7]/20 overflow-hidden shadow-2xl lg:order-2 order-1">
-            <NextImage
-              src="/images/property/garden-gazebo.webp"
-              alt="Tsavo Inn Garden Veranda and Terrace"
-              fill
-              className="object-cover"
-            />
           </div>
         </div>
 
